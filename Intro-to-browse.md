@@ -161,14 +161,15 @@ sayHello # prints hello world to the terminal
 # Internally, `fun` is a rule that just stores a mapping of the name "sayHello" to the provided RuleSet
 # When `sayHello` is evaluated, the runtime finds that mapping, and evaluates the RuleSet
 
-# There are two special rules that are available within a the body of a function - `bind` and `return`
+# There are two special rules that are available within a the body of a function - `bind` and `return`:
 #   bind takes a list of strings as arguments, and for each string, it will create a variable
-#        with that string as the name, bound to the corresponding argument passed to the rule call
-#        in other words, this is how your function can receive parameters
-#   return just takes one argument and evaluates to that value. this is basically the same thing as the "identity" rule
-#          but it makes for familiar code within the function definition. a function RuleSet always evaluates to whatever the 
-#          last Rule in it evaluates to, so in other words, when using `return` as the last Rule in a function definition,
-#          it gives you a way for the function to return something
+#        with that string as the name, bound to the corresponding argument passed to the rule 
+#        call. In other words, this is how your function can receive parameters.
+#   return just takes one argument and evaluates to that value. this is basically the same 
+#          thing as the "identity" rule but it makes for familiar code within the function
+#          definition. A function RuleSet always evaluates to whatever the last Rule in it
+#          evaluates to, so in other words, when using `return` as the last Rule in a function
+#          definition, it gives you a way for the function to return something.
 
 fun double { bind x ; return $x + $x }
 print (double 1) # => 2
