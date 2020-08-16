@@ -226,7 +226,7 @@ for { set i 2 ; test $i < 5 ; set i $i+1 } {
 # Since the `for` loop is just an other rule, we can do some neat stuff with it
 
 fun debug {
-  if i == 4 then {
+  if $i == 4 then {
     print temporarily debugging the fourth iteration
     test false
   }
@@ -234,6 +234,7 @@ fun debug {
 set firstTenGenerator { set i 1 ; test $i < 10 ; debug ; set i $i+1 }
 
 for firstTenGenerator {
+  print $i 
   if $i > 4 then {
     print I done goofed
   }
