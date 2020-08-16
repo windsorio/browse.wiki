@@ -146,16 +146,16 @@ print {
   }
 }
 
-# This will evaluate just find since the ruleset is never being evaluated
-# It's not a very useful RuleSet. Let's talk about some useful ones
+# This is not a very useful RuleSet. Let's talk about some useful ones -
 
 # In browse, there is no special syntax to define a function. Instead, there's a built in Rule
-# called `fun` that takes a string (name) and a RuleSet (body) as arguments. It then defines a new rule 
-# using the name you passed in which evaluates the ruleset when executed
+# called `fun`. The arguments to `fun` consists of a string (name) and a RuleSet (body)
+# `fun` creates a new rule using the name you passed in
 fun sayHello {
   print hello world
 }
 
+# When the rule is triggered, the RuleSet passed to `fun` is executed
 sayHello # prints hello world to the terminal
 
 # Internally, `fun` is a rule that just stores a mapping of the name "sayHello" to the provided RuleSet
