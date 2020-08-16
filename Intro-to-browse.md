@@ -12,12 +12,12 @@ Let's jump right into some examples, and then begin to dissect them. This roughl
 # Browse doesn't have statements. Instead, it has what we call a "Rule". They work very
 # much like statements, except that
 #  1. There's only one type of rule, and it's very similar to a function call
-#  2. However, while a function call causes the program to pass control to the function body
+#  2. However, while a function call causes the program to pass control to the function body,
 #     in browse, the context in which the rule is evaluated actually controls what the rule does
 #     
 #     A simple way to think about this is, whenever a rule is evaluated, it sends an "intent" 
-#     consisting of the rule name and arguments to the "runtime" (i.e. the context in which the fn is evaluated
-#     which can then do whatever it likes with that information
+#     consisting of the rule name and arguments to the "runtime" (i.e. the context in which the 
+#     function is evaluated which can then do whatever it likes with that information
 # We'll come back to this later, but for now, just think of them as function calls
 
 # A very simple built-in rule is called print, and it just prints its arguments to stdout
@@ -25,18 +25,22 @@ Let's jump right into some examples, and then begin to dissect them. This roughl
 print hello world  # prints "hello world" to the console
 
 # You may be wondering why "hello world" isn't wrapped in quotes
-# That's because browse support implicit strings, just like bash
-# the very first word in a rule is always the rule (function) name
+# That's because browse supports implicit strings, just like bash.
+# The very first word in a rule is always the rule name
 # and all arguments after that are expressions. So, in the example
 # above, "hello" and "world" are two strings passed as arguments to "print"
 
 # There are 4 ways to represent strings in browse
 
-print "double quotes" ', single quotes' `, back ticks, (which are treated as css selectors for syntax highlighting)` ', ' implicit strings and |
-  multi
-     line
-  strings
-|
+print "double quotes, " \\
+      'single quotes, ' \\
+      `back ticks, (which are treated as css selectors for syntax highlighting) ,` \\
+       implicit strings and \\
+       |
+         multi 
+         line
+         strings
+       |
 
 # In addition to strings, there's also a few other literals like booleans, nil (like null in Java) and 
 # numbers (which are treated as IEEE double precision floating points and support scientific notation)
