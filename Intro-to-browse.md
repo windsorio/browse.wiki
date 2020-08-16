@@ -214,8 +214,11 @@ for { set i 2 ; test $i < 5 ; set i $i+1 } {
 # The iterator is interesting, because "for" doesn't just evaluate the RuleSet sequentially
 # Instead, it breaks apart the RuleSet:
 #   1. First, the it evaluates the very first rule. This is the loop's initializer
-#   2. Then, it runs every rule, (excluding the very last rule). There's a special rule available here called `test`.
-#      if the argument passed to test is falsy, the loop ends. You can have non-test rules in here too
+#   2. Then, it runs every rule, up till but excluding the very last rule.
+#      There's a special rule available in this step called `test`.
+#        If the argument passed to test is falsy, the loop ends
+#      The iterator RuleSet can support more than just three Rules, and can even refer to rules
+#      beside "test". ex: for { set i 0 ; print $i ; test $i < 5 ; set i $i+1 } ...
 #   3. The body of the for loop is evaluated (i.e. the second argument)
 #   4. Finally, the iterator rule (i.e. the last Rule in the iterator RuleSet) is evaluated
 #   5. Repeat from step 2 
