@@ -133,11 +133,11 @@ print {
   print $x
 } 
 
-# Fun fact: this entire file is a valid RuleSet if you just surroundeded it with braces
+# Fun fact: this entire file is a valid RuleSet if you just surrounded it with braces
 
 
-# The RuleSet is a first class "object" that can be passed around as values and just encapsulates rules
-# You can even refer to functions that don't exist inside a ruleset. This will only cause an error if and
+# A RuleSet can be passed around as values and it just encapsulates rules.
+# You can even refer to rules that don't exist inside a RuleSet. This will only cause an error if and
 # when that RuleSet is evaluated by something. So we could say
 print {
   non_existent_function "some text" "and event another nested ruleset ->" {
