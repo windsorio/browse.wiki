@@ -20,6 +20,10 @@ Let's jump right into some examples, and then begin to dissect them. This roughl
 #     function is evaluated which can then do whatever it likes with that information
 # We'll come back to this later, but for now, just think of them as function calls
 
+# Rules are separated by newlines (or ;)
+# To split a rule into multiple lines, you can end a line with \\
+# You'll see that used later in this document. For now:
+
 # A very simple built-in rule is called print, and it just prints its arguments to stdout
 
 print hello world  # prints "hello world" to the console
@@ -86,12 +90,12 @@ print 2 <= 2 # = true
 print 2 >= 2 # = true
 
 # Strings are concatenated with +
-print "Hello " + "world!"; # = "Hello world!"
+print "Hello " + "world!" # = "Hello world!"
 
 # That's all the language fundamentals, but there are a few more things to note before diving into Rules and RuleSets
 
 # While parentheses is used to control precedence in expressions,
-# It has a special meaning when the first value in parentheses is a rule name.
+# It has a special meaning when the first value between the parentheses is a rule name.
 # In that case, it actually evaluates to the value of evaluating the rule.
 # i.e. every rule in browse is not just a statement, but also an expression that can evaluate
 # to a value
@@ -101,25 +105,31 @@ print (print 12) # will print "12" followed by "nil" (which is the return value 
 # To define variables in browse, simply use the "set" rule
 set x 12
 
+# And to get the value, use get
+get x # => 12
+
 # that sets the value of "x" to 12. `set` takes a string and a value as arguments, and creates the variable
 # 'x' in the previous example is just an implicit string. you can use any string as the variable name
 set "hello world" "foo"
 
 # and can even use expressions that evaluate to a string
-set (get "hello world") "bar"
-print (get foo) # = "bar"
+set (get "hello world") "bar" # sets the variable "foo" to equal "bar"
+print (get foo) # prints "bar" to the console
 
-# Since referencing variables is really common in any language, there's a shorthand for it
+# There's also a shorter syntax to reference variables 
 print $foo # = "bar"
 
 # Finally, let's talk more about Rules and RuleSets
 # A RuleSet is just a list of rules surrounded by braces
-# Rules can be separated either by newlines, or by ';' which is useful when you want to list multiple rules in a single line
-# Here's an example that just prints the content of the ruleset to the console. None of the rules are actually going to be evaluated
+
 print { 
   set x hi
   print $x
-}
+} # This simply prints the RuleSet "object" to the console. None of the nested rules are actually going to be evaluated
+
+# Rules can be separated either by newlines, or by ';' which is useful when you want to list multiple rules in a single line
+
+print { set x hi ; print $x }
 
 # The RuleSet is a first class "object" that can be passed around as values and just encapsulates rules
 # You can even refer to functions that don't exist inside a ruleset. This will only cause an error if and
