@@ -60,6 +60,7 @@ print 30 % 4 # = 2
 print 18.5 % 7 # = 4.5
 
 # Precedence is enforced with parentheses.
+print 1 + 3 * 2 # = 7
 print (1 + 3) * 2 # = 8
 
 # Negation uses the ! symbol
@@ -83,7 +84,7 @@ print 2 >= 2 # = true
 # Strings are concatenated with +
 print "Hello " + "world!"; # = "Hello world!"
 
-# That's all the language fundamentals, there are a few more things to note before diving into Rules and RuleSets
+# That's all the language fundamentals, but there are a few more things to note before diving into Rules and RuleSets
 
 # While parentheses is used to control precedence in expressions,
 # It has a special meaning when the first value in parentheses is a rule name.
@@ -107,8 +108,117 @@ print (get foo) # = "bar"
 # Since referencing variables is really common in any language, there's a shorthand for it
 print $foo # = "bar"
 
-# TODO: talk about rulesets, fun, if, for, and other stdlib functions etc.
+# Finally, let's talk more about Rules and RuleSets
+# A RuleSet is just a list of rules surrounded by braces
+# Rules can be separated either by newlines, or by ';' which is useful when you want to list multiple rules in a single line
+# Here's an example that just prints the content of the ruleset to the console. None of the rules are actually going to be evaluated
+print { 
+  set x hi
+  print $x
+}
+
+# The RuleSet is a first class "object" that can be passed around as values and just encapsulates rules
+# You can even refer to functions that don't exist inside a ruleset. This will only cause an error if and
+# when that RuleSet is evaluated by something. So we could say
+print {
+  non_existent_function "some text" "and event another nested ruleset ->" {
+    hello world
+  }
+}
+
+# This will evaluate just find since the ruleset is never being evaluated
+# It's not a very useful RuleSet. Let's talk about some useful ones
+
+# In browse, there is no special syntax to define a function. Instead, there's a built in Rule
+# called `fun` that takes a string (name) and a RuleSet (body) as arguments. It then defines a new rule 
+# using the name you passed in which evaluates the ruleset when executed
+fun sayHello {
+  print hello world
+}
+
+sayHello # prints hello world to the terminal
+
+# Internally, `fun` is a rule that just stores a mapping of the name "sayHello" to the provided RuleSet
+# When `sayHello` is evaluated, the runtime finds that mapping, and evaluates the RuleSet
+
+# There are two special rules that are available within a the body of a function - `bind` and `return`
+#   bind takes a list of strings as arguments, and for each string, it will create a variable
+#        with that string as the name, bound to the corresponding argument passed to the rule call
+#        in other words, this is how your function can receive parameters
+#   return just takes one argument and evaluates to that value. this is basically the same thing as the "identity" rule
+#          but it makes for familiar code within the function definition. a function RuleSet always evaluates to whatever the 
+#          last Rule in it evaluates to, so in other words, when using `return` as the last Rule in a function definition,
+#          it gives you a way for the function to return something
+
+fun double { bind x ; return $x + $x }
+print (double 1) # => 2
+
+# If you're wondering why everything seems a lot more complicated than a language that has a native
+# function definition syntax, browse chose this because it lets library authors design very
+# expressive rules that "feel" like they're a part of the language. The RuleSet pattern is
+# really powerful. Let's continue to explore more built in rules
+
+if ((double 1) == 2) then {
+  print browse is awesome
+} else {
+  print browse sucks
+}
+
+# "if" is another built in rule that takes 3 or 5 arguments.
+#    3 args : if (...) then { ... }
+#    5 args : if (...) then { ... } else { ... }
+# the "then" and "else" here are not special keywords in browse, these are just strings
+# and the "if" rule simply checks for them. This improves code readability and they serve no other purpose
+# This code should be fairly self explanatory. However, just note that the second argument to the "if" rule
+# i.e. the condition that is tested, does not need to be wrapped in parentheses. It accepts any expression at all
+# and we use the parentheses for readability. This is perfectly valid too
+
+if 2 == 2 then { print browse is awesome } else { print browse sucks }
+
+# also, the "if" rule evaluates to the value of whichever RuleSet it ends up evaluating
+# this lets you use "if" as a ternary expression
+
+print (if true then { double 1 } else { double 2 }) # => prints 2 to the console
+
+# the "for" loop in browse is also implemented as a rule. This is one of those times where we harness
+# the special powers of a RuleSet. let's start with an example
+
+for { set i 2 ; test $i < 5 ; set i $i+1 } {
+  print loop $i
+}
+
+# for takes 2 arguments, the iterator RuleSet, and the loop body RuleSet
+# While the loop body RuleSet works just like the previous RuleSets we've seen
+# The iterator is interesting, because "for" doesn't just evaluate the RuleSet sequentially
+# Instead, it breaks apart the RuleSet:
+#   1. First, the it evaluates the very first rule. This is the loop's initializer
+#   2. Then, it runs every rule, (excluding the very last rule). There's a special rule available here called `test`.
+#      if the argument passed to test is falsy, the loop ends. You can have non-test rules in here too
+#   3. The body of the for loop is evaluated (i.e. the second argument)
+#   4. Finally, the iterator rule (i.e. the last Rule in the iterator RuleSet) is evaluated
+#   5. Repeat from step 2 
+
+# Since the `for` loop is just an other rule, we can do some neat stuff with it
+
+fun debug {
+  if i == 4 then {
+    print temporarily debugging the fourth iteration
+    test false
+  }
+}
+set firstTenGenerator { set i 1 ; test $i < 10 ; debug ; set i $i+1 }
+
+for firstTenGenerator {
+  if $i > 4 then {
+    print I done goofed
+  }
+}
 
 ```
 
+This guide just covers the basic language fundamentals some standard rules to help you get started
 
+Check out the other pages of this wiki to learn the more advanced rules, how to write your own custom
+rules, and more.
+
+Additionally, check out the `examples` directory in the repo to see some neat examples of using what you've learnt here in real browse programs
