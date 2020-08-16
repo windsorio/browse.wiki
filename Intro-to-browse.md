@@ -224,6 +224,8 @@ for { set i 2 ; test $i < 5 ; set i $i+1 } {
 #   5. Repeat from step 2 
 
 # Since the `for` loop is just an other rule, we can do some neat stuff with it
+# Try to understand what the code below does. It's not very good or clean code, but just shows you
+# some of the interesting things the RuleSet pattern enables
 
 fun debug {
   if $i == 4 then {
@@ -239,7 +241,6 @@ for firstTenGenerator {
     print I done goofed
   }
 }
-
 ```
 
 This guide just covers the basic language fundamentals some standard rules to help you get started
