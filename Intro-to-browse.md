@@ -164,12 +164,10 @@ sayHello # prints hello world to the terminal
 # There are two special rules that are available within a the body of a function - `bind` and `return`:
 #   bind takes a list of strings as arguments, and for each string, it will create a variable
 #        with that string as the name, bound to the corresponding argument passed to the rule 
-#        call. In other words, this is how your function can receive parameters.
-#   return just takes one argument and evaluates to that value. this is basically the same 
-#          thing as the "identity" rule but it makes for familiar code within the function
-#          definition. A function RuleSet always evaluates to whatever the last Rule in it
-#          evaluates to, so in other words, when using `return` as the last Rule in a function
-#          definition, it gives you a way for the function to return something.
+#        when called. In other words, this is how your function receives parameters.
+#   return just takes one argument and evaluates to that value. Meanwhile, a RuleSet evaluates to whatever
+#          value the last Rule it contains, evaluates to. Hence, when using `return` as the last Rule in 
+#          RuleSet body, it allows the Rule to evaluate to the value
 
 fun double { bind x ; return $x + $x }
 print (double 1) # => 2
