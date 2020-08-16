@@ -135,12 +135,13 @@ print {
 
 # Fun fact: this entire file is a valid RuleSet if you just surrounded it with braces
 
-
-# A RuleSet can be passed around as values and it just encapsulates rules.
-# You can even refer to rules that don't exist inside a RuleSet. This will only cause an error if and
-# when that RuleSet is evaluated by something. So we could say
+# Since a RuleSet can be passed around as a value,
+# unless something explicitly **evaluates** the RuleSet,
+# The rules inside never get executed
+# That's why, this code would not throw an error, since the RuleSet is just logged to the terminal
+# and is never executed
 print {
-  non_existent_function "some text" "and event another nested ruleset ->" {
+  non_existent_function "some text" "and even another nested ruleset ->" {
     hello world
   }
 }
