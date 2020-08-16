@@ -182,9 +182,9 @@ if ((double 1) == 2) then {
 }
 
 # "if" is another built in rule that takes 3 or 5 arguments.
+#     note: # the "then" and "else" here are not special keywords in browse, these are just strings
 #    3 args : if (...) then { ... }
 #    5 args : if (...) then { ... } else { ... }
-# the "then" and "else" here are not special keywords in browse, these are just strings
 # and the "if" rule simply checks for them. This improves code readability and they serve no other purpose
 # This code should be fairly self explanatory. However, just note that the second argument to the "if" rule
 # i.e. the condition that is tested, does not need to be wrapped in parentheses. It accepts any expression at all
