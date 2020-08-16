@@ -177,13 +177,10 @@ print (double 1) # => 2
 
 
 # "if" is another built in rule that takes 3 or 5 arguments.
-#     note: # the "then" and "else" here are not special keywords in browse, these are just strings
+#    note: the "then" and "else" here are not special keywords in browse, these are just strings.
+#          This improves code readability and they serve no other purpose
 #    3 args : if (...) then { ... }
 #    5 args : if (...) then { ... } else { ... }
-# and the "if" rule simply checks for them. This improves code readability and they serve no other purpose
-# This code should be fairly self explanatory. However, just note that the second argument to the "if" rule
-# i.e. the condition that is tested, does not need to be wrapped in parentheses. It accepts any expression at all
-# and we use the parentheses for readability. This is perfectly valid too
 
 if ((double 1) == 2) then {
   print browse is awesome
@@ -193,6 +190,10 @@ if ((double 1) == 2) then {
 ```
 
 ```bash
+
+# This code should be fairly self explanatory. However, just note that the first argument to the "if" rule
+# i.e. the condition that is tested, does not need to be wrapped in parentheses. It accepts any expression at all
+# and we use the parentheses for readability. This is perfectly valid too
 
 if 2 == 2 then { print browse is awesome } else { print browse sucks }
 
