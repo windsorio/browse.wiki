@@ -180,6 +180,11 @@ if ((double 1) == 2) then {
 } else {
   print browse sucks
 }
+```
+
+> Splitting  this to fix syntax highlighting
+
+```bash
 
 # "if" is another built in rule that takes 3 or 5 arguments.
 #     note: # the "then" and "else" here are not special keywords in browse, these are just strings
