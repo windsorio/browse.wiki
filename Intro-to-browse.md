@@ -120,16 +120,21 @@ print (get foo) # prints "bar" to the console
 print $foo # = "bar"
 
 # Finally, let's talk more about Rules and RuleSets
-# A RuleSet is just a list of rules surrounded by braces
+
+# A RuleSet is just a list of rules separated by semicolons and enclosed in braces
+
+print { set x hi ; print $x }
+# This simply prints the RuleSet "object" to the console. None of the nested rules are actually going to be evaluated
+
+# Rules can also be separated by newlines instead of ';'
 
 print { 
   set x hi
   print $x
-} # This simply prints the RuleSet "object" to the console. None of the nested rules are actually going to be evaluated
+} 
 
-# Rules can be separated either by newlines, or by ';' which is useful when you want to list multiple rules in a single line
+# Fun fact: this entire file is a valid RuleSet if you just surroundeded it with braces
 
-print { set x hi ; print $x }
 
 # The RuleSet is a first class "object" that can be passed around as values and just encapsulates rules
 # You can even refer to functions that don't exist inside a ruleset. This will only cause an error if and
