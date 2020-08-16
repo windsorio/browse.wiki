@@ -12,7 +12,7 @@ Let's jump right into some examples, and then begin to dissect them. This roughl
 # Browse doesn't have statements. Instead, it has what we call a "Rule". They work very
 # much like statements, except that
 #  1. There's only one type of rule, and it's very similar to a function call
-#  2. however, while a function call causes the program to pass control to the function body
+#  2. However, while a function call causes the program to pass control to the function body
 #     in browse, the context in which the rule is evaluated actually controls what the rule does
 #     
 #     A simple way to think about this is, whenever a rule is evaluated, it sends an "intent" 
