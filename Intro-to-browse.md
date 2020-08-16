@@ -175,16 +175,6 @@ print (double 1) # => 2
 # expressive rules that "feel" like they're a part of the language. The RuleSet pattern is
 # really powerful. Let's continue to explore more built in rules
 
-if ((double 1) == 2) then {
-  print browse is awesome
-} else {
-  print browse sucks
-}
-```
-
-> Splitting  this to fix syntax highlighting
-
-```bash
 
 # "if" is another built in rule that takes 3 or 5 arguments.
 #     note: # the "then" and "else" here are not special keywords in browse, these are just strings
@@ -194,6 +184,15 @@ if ((double 1) == 2) then {
 # This code should be fairly self explanatory. However, just note that the second argument to the "if" rule
 # i.e. the condition that is tested, does not need to be wrapped in parentheses. It accepts any expression at all
 # and we use the parentheses for readability. This is perfectly valid too
+
+if ((double 1) == 2) then {
+  print browse is awesome
+} else {
+  print browse sucks
+}
+```
+
+```bash
 
 if 2 == 2 then { print browse is awesome } else { print browse sucks }
 
