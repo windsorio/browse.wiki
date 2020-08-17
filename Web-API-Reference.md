@@ -116,20 +116,6 @@ The handler is executed in a special page scope, that has access to the Rules li
 
 # Page Rules
 
-## `@string <string: key> <string: selector>`
-
-Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (For values which are possibly null see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
-
-> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value from the `selector` will be overwritten internally and the @string call will appear to do nothing.
-
-### Example
-
-```
-page ... {
-  @string name `h1.title`
-}
-```
-
 ## `@number <string: key> <string: selector>`
 
 Get the textContent of the first element that matches the css `selector` and attempt to parse it as a number. If textContent is null or can't be parsed as a number, innerText will be used. If both textContext and innerText are null or can't be parsed as numbers, this function will throw an error (For values that are possibly null or non-numeric see `@number?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
@@ -142,6 +128,20 @@ Get the textContent of the first element that matches the css `selector` and att
 ```
 page ... {
   @number pageNum `#page-number`
+}
+```
+
+## `@string <string: key> <string: selector>`
+
+Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (For values which are possibly null see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
+
+> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value from the `selector` will be overwritten internally and the @string call will appear to do nothing.
+
+### Example
+
+```
+page ... {
+  @string name `h1.title`
 }
 ```
 
