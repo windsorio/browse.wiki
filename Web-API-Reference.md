@@ -53,15 +53,14 @@ visit https://windsor.io
 
 If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
 
-> Note: `crawl` is the tool of choice for most scraping activities which involve crawling through a large amount of data
-> such as a wikipedia scraper.
+> Note: `crawl` should be the tool of choice for most scraping activities which involve crawling
 
 > Additionally, when run inside a repl, the browser doesn't use headless mode to make it easier to prototype
 
 ### Example
 
 ```
-visit https://windsor.io
+crawl `article div header h3.title a`
 ```
 
 
