@@ -153,11 +153,9 @@ Get the href of the first element that matches the css `selector` If href is nul
 
 ```
 page ... {
-  click `ul li.someClass a#someID`
+  `@url website `.product-metrics__stat--website`
 }
 ```
-
-## `@url website `.product-metrics__stat--website`
 
 ## `click <string: selector>`
 
