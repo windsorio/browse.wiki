@@ -174,7 +174,9 @@ page ... {
 Config executes the rules from the passed in ruleset normally, with the exception of set rules which, instead of setting local variables, set ```config variables``` in the nearest page scope.
 
 ### `Config Variables`
-* `output` - `<string>` - The name of the output file that stored data should be written to (To learn about stored data see `@string`, `@number`, ...).
+* `output` 
+- `<string>` 
+- The name of the output file that stored data should be written to (To learn about stored data see `@string`, `@number`, ...).
 
 ### Example
 
