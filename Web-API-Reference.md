@@ -120,7 +120,7 @@ The handler is executed in a special page scope, that has access to the Rules li
 
 Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (If null values are intended see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
 
-> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value will be overwritten internally.
+> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value from the `selector` will be overwritten internally and the @string call will appear to do nothing.
 
 ### Example
 
