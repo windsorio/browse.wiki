@@ -8,6 +8,21 @@ browse --web
 browse --web ./script.browse
 ```
 
+# A Complete Example
+
+```
+page https://en.wikipedia.org/wiki/:page {
+  wait `#firstHeading` # wait for the heading
+  click `#toc a` # click on the first link in the table of contents
+  print $url
+  crawl `a` # traverse every link
+}
+
+https://en.wikipedia.org/wiki/Covid_19
+```
+
+Let's unpack the example with the API reference below
+
 # Rules
 
 The following Rules are available inside the web scope
