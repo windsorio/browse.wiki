@@ -118,7 +118,7 @@ The handler is executed in a special page scope, that has access to the Rules li
 
 ## `@string <string: key> <string: selector>`
 
-Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (If null values are intended see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
+Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (For values which are possibly null see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
 
 > Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value from the `selector` will be overwritten internally and the @string call will appear to do nothing.
 
@@ -132,34 +132,22 @@ page ... {
 
 ## `@number <string: key> <string: selector>`
 
-Get the textContent of the first element that matches the css `selector` and attempts to parse it as a number. If textContent is null or can't be parsed as a number, innerText will be used. If both textContext and innerText are null or can't be parsed as numbers, this function will throw an error (If null values are intended see `@number?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
+Get the textContent of the first element that matches the css `selector` and attempt to parse it as a number. If textContent is null or can't be parsed as a number, innerText will be used. If both textContext and innerText are null or can't be parsed as numbers, this function will throw an error (For values that are possibly null or non-numeric see `@number?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
 
 
-> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value will be overwritten internally.
-
-### Example
-
-```
-page ... {
-  @number page `#page-number`
-}
-```
-
-## `@number <string: key> <string: selector>`
-
-Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
+> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@number` call passes in `url` as the `key`, the value will be overwritten internally.
 
 ### Example
 
 ```
 page ... {
-  click `ul li.someClass a#someID`
+  @number pageNum `#page-number`
 }
 ```
 
 ## `@url <string: key> <string: selector>`
 
-Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
+Get the href of the first element that matches the css `selector` If href is null this function will throw an error (For values that are possibly null see `@url?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
 
 ### Example
 
@@ -168,6 +156,8 @@ page ... {
   click `ul li.someClass a#someID`
 }
 ```
+
+## `@url website `.product-metrics__stat--website`
 
 ## `click <string: selector>`
 
