@@ -46,6 +46,25 @@ If any handlers have been setup (using `page`), then that RuleSet is evaluated b
 visit https://windsor.io
 ```
 
+## `crawl <string: selector>`
+
+ `crawl` For each elements that match `selector`, if the element's href value is non-null `visit` is called with the element's
+  href value as the argument.
+
+If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
+
+> Note: `crawl` is the tool of choice for most scraping activities which involve crawling through a large amount of data
+> such as a wikipedia scraper.
+
+> Additionally, when run inside a repl, the browser doesn't use headless mode to make it easier to prototype
+
+### Example
+
+```
+visit https://windsor.io
+```
+
+
 ## `page <string: pattern> <RuleSet: handler>`
 
 `page` sets up handler (using the `handler` property) for the given `pattern`. Whenever a page navigation event occurs, like `visit`, `click`, `crawl`, etc., if the URL of the page is matched by any pattern, then the `handler` gets executed in that page's context. 
