@@ -18,7 +18,7 @@ page https://en.wikipedia.org/wiki/:page {
   crawl `a` # traverse every link
 }
 
-https://en.wikipedia.org/wiki/Covid_19
+visit https://en.wikipedia.org/wiki/Covid_19
 ```
 
 Let's unpack the example with the API reference below
