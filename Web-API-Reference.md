@@ -128,6 +128,7 @@ Get the textContent of the first element that matches the css `selector`. If tex
 page ... {
   @string name `h1.title`
 }
+```
 
 ## `@number <string: key> <string: selector>`
 
