@@ -175,8 +175,8 @@ Config executes the rules from the passed in ruleset normally, with the exceptio
 
 ### `Config Variables`
 * `output` 
-- `<string>` 
-- The name of the output file that stored data should be written to (To learn about stored data see `@string`, `@number`, ...).
+  - `<string>` 
+  - The name of the output file that stored data should be written to (To learn about stored data see `@string`, `@number`, ...).
 
 ### Example
 
