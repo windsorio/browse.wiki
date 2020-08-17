@@ -10,7 +10,7 @@ browse --web ./script.browse
 
 # A Complete Example
 
-```bash
+```
 page https://en.wikipedia.org/wiki/:page {
   wait `#firstHeading` # wait for the heading
   click `#toc a` # click on the first link in the table of contents
