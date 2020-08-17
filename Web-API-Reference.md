@@ -140,7 +140,7 @@ page ... {
 
 ## `type [...string: values]`
 
-Type all the strings provided as `values`, separated by " " (space). This is useful to entering information into inputs and forms
+Type all the strings provided as `values`, separated by " " (space). This is useful when entering information into inputs and forms
 
 ### Example
 
