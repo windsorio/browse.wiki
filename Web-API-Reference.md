@@ -145,7 +145,7 @@ page ... {
 }
 ```
 
-## `@url <string: key> <string: selector>`
+## @url <string: key> <string: selector>`
 
 Get the href of the first element that matches the css `selector` If href is null this function will throw an error (For values that are possibly null see `@url?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
 
