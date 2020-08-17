@@ -48,8 +48,8 @@ visit https://windsor.io
 
 ## `crawl <string: selector>`
 
-  For each element that matches `selector`, if the element's href value is non-null `visit` is called with the element's
-  href value as the argument.
+  For each element that matches the given `selector`, if the element's href value is non-null `visit` is called with the element's
+  href value as the argument. If an element's href value is null nothing happens.
 
 If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
 
