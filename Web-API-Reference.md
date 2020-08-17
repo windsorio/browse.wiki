@@ -169,6 +169,26 @@ page ... {
 }
 ```
 
+## `config <RuleSet: rules>`
+
+Config executes the rules from the passes in ruleset normally, with the exception of the set rule which, instead of setting local variables, sets ```config variables``` in the nearest page scope.
+
+### `Config Variables`
+* `output: string`: The name of the output file that stored data should be output to (Data functions include `@string`, `@number`, ...).
+
+### Example
+
+```
+page https://www.thegazette.co.uk/:ignore/issue/:ignore/page/:page {
+  ...
+  config {
+    set output "/home/foo/bar/data.txt"
+  }
+  ...
+}
+
+```
+
 ## `crawl <string: selector>`
 
   For each element that matches the given `selector`, if the element's href value is non-null `visit` is called with the element's
