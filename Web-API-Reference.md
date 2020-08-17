@@ -34,7 +34,7 @@ Visit the given `url`. This opens a new headless browser when evaluated the very
 If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
 
 > Note: When used inside a script (not the `repl`), you must have a handler defined to do anything useful
-> with the browser window. If no handlers match, visit will throw an error.
+> with the browser window. If no handlers match, nothing will happen.
 > However, when used inside the repl, we setup a special page that's available throughout the repl context
 > and visit calls this lets you easily prototype actions using the repl before porting it over to a script
 
@@ -116,6 +116,58 @@ The handler is executed in a special page scope, that has access to the Rules li
 
 # Page Rules
 
+## `@string <string: key> <string: selector>`
+
+Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (If null values are intended see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
+
+> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value will be overwritten internally.
+
+### Example
+
+```
+page ... {
+  @string name `h1.title`
+}
+
+## `@number <string: key> <string: selector>`
+
+Get the textContent of the first element that matches the css `selector` and attempts to parse it as a number. If textContent is null or can't be parsed as a number, innerText will be used. If both textContext and innerText are null or can't be parsed as numbers, this function will throw an error (If null values are intended see `@number?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
+
+
+> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value will be overwritten internally.
+
+### Example
+
+```
+page ... {
+  @number page `#page-number`
+}
+```
+
+## `@number <string: key> <string: selector>`
+
+Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
+
+### Example
+
+```
+page ... {
+  click `ul li.someClass a#someID`
+}
+```
+
+## `@url <string: key> <string: selector>`
+
+Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
+
+### Example
+
+```
+page ... {
+  click `ul li.someClass a#someID`
+}
+```
+
 ## `click <string: selector>`
 
 Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
@@ -131,13 +183,22 @@ page ... {
 ## `crawl <string: selector>`
 
   For each element that matches the given `selector`, if the element's href value is non-null `visit` is called with the element's
-  href value as the argument. If an element's href value is null nothing happens.
+  href value as the argument. If the element's href value is null nothing happens.
 
 If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
 
-> Note: `crawl` should be the tool of choice for most scraping activities which involve crawling
+## `@number <string: key> <string: selector>`
 
-> Additionally, when run inside a repl, the browser doesn't use headless mode to make it easier to prototype
+Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
+
+### Example
+
+```
+page ... {
+  click `ul li.someClass a#someID`
+}
+```
+> 
 
 ### Example
 
