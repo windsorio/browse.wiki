@@ -25,7 +25,7 @@ Let's unpack the example with the API reference below
 
 # Rules
 
-The following Rules are available inside the web scope
+The following Rules are available inside the browser scope
 
 ## `visit <string: url>`
 
@@ -45,24 +45,6 @@ If any handlers have been setup (using `page`), then that RuleSet is evaluated b
 ```
 visit https://windsor.io
 ```
-
-## `crawl <string: selector>`
-
-  For each element that matches the given `selector`, if the element's href value is non-null `visit` is called with the element's
-  href value as the argument. If an element's href value is null nothing happens.
-
-If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
-
-> Note: `crawl` should be the tool of choice for most scraping activities which involve crawling
-
-> Additionally, when run inside a repl, the browser doesn't use headless mode to make it easier to prototype
-
-### Example
-
-```
-crawl `article div header h3.title a`
-```
-
 
 ## `page <string: pattern> <RuleSet: handler>`
 
@@ -144,6 +126,23 @@ Click on the first element that matches the css `selector`. Any valid [CSS Selec
 page ... {
   click `ul li.someClass a#someID`
 }
+```
+
+## `crawl <string: selector>`
+
+  For each element that matches the given `selector`, if the element's href value is non-null `visit` is called with the element's
+  href value as the argument. If an element's href value is null nothing happens.
+
+If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
+
+> Note: `crawl` should be the tool of choice for most scraping activities which involve crawling
+
+> Additionally, when run inside a repl, the browser doesn't use headless mode to make it easier to prototype
+
+### Example
+
+```
+crawl `article div header h3.title a`
 ```
 
 ## `screenshot <string: path>`
