@@ -174,21 +174,6 @@ page ... {
   For each element that matches the given `selector`, if the element's href value is non-null `visit` is called with the element's
   href value as the argument. If the element's href value is null nothing happens.
 
-If any handlers have been setup (using `page`), then that RuleSet is evaluated before `visit` completes
-
-## `@number <string: key> <string: selector>`
-
-Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
-
-### Example
-
-```
-page ... {
-  click `ul li.someClass a#someID`
-}
-```
-> 
-
 ### Example
 
 ```
