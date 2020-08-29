@@ -1,11 +1,6 @@
 > This was generated using browsedocs which is still very much a work in progress
 
-* [Scope: Browser](#Browser)
-  * [Rule: Page](#Page)
-  * [Rule: Visit](#Visit)
-* [Scope: page](#page)
-  * [Config: output](#output)
-  * [Config: writeStream](#writeStream)
+# Documentation
 * [Scope: std](#std)
   * [Rule: help](#help)
   * [Rule: scope](#scope)
@@ -32,20 +27,12 @@
   * [Rule: import](#import)
   * [Rule: string](#string)
   * [Rule: len](#len)
-## Browser
-A scope containing all the web-scraping rules and variables
-### Rules
-* ### Page:
-  * Instantiates a page definition which matches on the url-pattern passed in as the first argument, and which executes the rule set passed in as the second argument on every matching page
-* ### Visit:
-  * Open a new tab/page with the given url and checks for matches on that URL. If there are matches the corresponding ruleSets will be run. If there is no match The new tab/page is opened in the browser scope and no actions will be taken
-## page
-A scope accessible within a `page` RuleSet
-### Config
-* #### output
-( *string* ) The file to output to
-* #### writeStream
-( *WriteStream* ) A stream whose output is the file named by output
+* [Scope: Browser](#Browser)
+  * [Rule: Page](#Page)
+  * [Rule: Visit](#Visit)
+* [Scope: page](#page)
+  * [Config: output](#output)
+  * [Config: writeStream](#writeStream)
 ## std
 The root scope that contains all the basic/standard rules and variables
 ### Rules
@@ -70,20 +57,20 @@ The root scope that contains all the basic/standard rules and variables
 * ### arr_get:
   * Get the element at `index` in the `array`
   * #### Parameters:
-    * **index** ( *number* )  A valid 0-indexed position in the `array`
+    * **index** ( *number* )  A valid 0-indexed position in the `array` 
     * **array** ( *arr<T>* )  The array to lookup
   * #### Returns
       * ( *T* ) The element at
 * ### dict_get:
   * Get the value of `key` in the `dict` dictionary
   * #### Parameters:
-    * **key** ( *K* )  A valid key in the dictionary
+    * **key** ( *K* )  A valid key in the dictionary 
   * #### Returns
       * ( *V* ) The value of
 * ### set:
   * sets to the value of the variable `key` to `value`
   * #### Parameters:
-    * **key** ( *string* )  An identifer (a.k.a variable name)
+    * **key** ( *string* )  An identifer (a.k.a variable name) 
     * **value** ( *T* )  The value to set the variable to
   * #### Returns
       * ( *T* ) value
@@ -92,8 +79,8 @@ The root scope that contains all the basic/standard rules and variables
 * ### arr_set:
   * Set the element at `index` in the `array` to `value`
   * #### Parameters:
-    * **index** ( *number* )  A valid 0-indexed position in the `array`
-    * **value** ( *T* )  The value to set in the array
+    * **index** ( *number* )  A valid 0-indexed position in the `array` 
+    * **value** ( *T* )  The value to set in the array 
     * **array** ( *arr<T>* )  The array to write to
   * #### Returns
       * ( *T* ) The value
@@ -102,8 +89,8 @@ The root scope that contains all the basic/standard rules and variables
 * ### dict_set:
   * Set the value of `key` in the `dict` dictionary
   * #### Parameters:
-    * **key** ( *K* )  The key in the dictionary to set
-    * **value** ( *V* )  The value to set `key` to in the dictionary
+    * **key** ( *K* )  The key in the dictionary to set 
+    * **value** ( *V* )  The value to set `key` to in the dictionary 
   * #### Returns
       * ( *V* ) The value
 * ### unset:
@@ -115,13 +102,13 @@ The root scope that contains all the basic/standard rules and variables
 * ### dict_unset:
   * Delete the key-value record matching `key` from the dictionary `dict`
   * #### Parameters:
-    * **key** ( *K* )  A valid key in dict
+    * **key** ( *K* )  A valid key in dict 
   * #### Returns
       * ( *V* ) The value from the deleted pair
 * ### update:
   * Updates the variable 'key' to the value 'value'
   * #### Parameters:
-    * **key** ( *string* )  An identifer (a.k.a variable name)
+    * **key** ( *string* )  An identifer (a.k.a variable name) 
     * **value** ( *V* )  The value to set the variable to
   * #### Returns
       * ( *V* ) value
@@ -130,7 +117,7 @@ The root scope that contains all the basic/standard rules and variables
 * ### push:
   * Push an element to the back of an array
   * #### Parameters:
-    * **value** ( *T* )  The value to push
+    * **value** ( *T* )  The value to push 
     * **dest** ( *arr<T>* )  The array to push to
   * #### Returns
       * ( *number* ) The number of elements in the array after pushing to it
@@ -143,7 +130,7 @@ The root scope that contains all the basic/standard rules and variables
 * ### rule:
   * Define a new rule 'name'. The 'body' has access to two additional rules, {@link bind
   * #### Parameters:
-    * **name** ( *string* )  An identifer to name the rule
+    * **name** ( *string* )  An identifer to name the rule 
     * **body** ( *RuleSet* )  The behavior that should be executed when rule is called with arguments
   * #### Returns
       * ( *Rule* ) TODO
@@ -168,7 +155,7 @@ The root scope that contains all the basic/standard rules and variables
 * ### if:
   * If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' rule set
   * #### Parameters:
-    * **condition** ( *any* )  The condition to test
+    * **condition** ( *any* )  The condition to test 
     * **thenRuleSet** ( *RuleSet* )  The ruleset that will be executed if condition evaluates to true ?
     * **elseRuleSet** ( *RuleSet* )  The ruleset that will be executed if condition evaluates to false
   * #### Returns
@@ -178,7 +165,7 @@ The root scope that contains all the basic/standard rules and variables
 * ### for:
   * Execute the `body` while the `test` expressions in the `interator` do not fail
   * #### Parameters:
-    * **iterator** ( *RuleSet* )  The iteration criteria
+    * **iterator** ( *RuleSet* )  The iteration criteria 
     * **body** ( *RuleSet* )  The body of the loop
   * #### Returns
       * ( *nil* ) nil
@@ -234,3 +221,18 @@ set o1 (dict { _ k1 v1; _ k2 v2
 * ### len:
   * Get the length of the string or number of elements in an array
   * #### Parameters:
+
+## Browser
+A scope containing all the web-scraping rules and variables
+### Rules
+* ### Page:
+  * Instantiates a page definition which matches on the url-pattern passed in as the first argument, and which executes the rule set passed in as the second argument on every matching page
+* ### Visit:
+  * Open a new tab/page with the given url and checks for matches on that URL. If there are matches the corresponding ruleSets will be run. If there is no match The new tab/page is opened in the browser scope and no actions will be taken
+## page
+A scope accessible within a `page` RuleSet
+### Config
+* #### output
+( *string* ) The file to output to
+* #### writeStream
+( *WriteStream* ) A stream whose output is the file named by output
