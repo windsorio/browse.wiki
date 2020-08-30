@@ -28,7 +28,7 @@
   - [`import`](#import)
   - [`string value`](#string-value)
   - [`len value`](#len-value)
-- [Scope: rule ](#scope-rule)
+- [Scope: rule](#scope-rule)
   - [`bind`](#bind)
   - [`return value`](#return-value)
 
@@ -113,7 +113,7 @@ sets to the value of the variable `key` to `value`
   >'set' always creates/updates the variable in the immediate/local scope.
   >If a variable with the same name exists in a higher scope, it will be
   >'shadowed', not updated. To update a variable instead of creating a
-  >new one, use the {@link update} rule.
+  >new one, use the [update](#update-key-value) rule.
   > 
 
 
@@ -128,7 +128,7 @@ sets to the value of the variable `key` to `value`
   - Returns: \<**T**\> The value
 
 Set the element at `index` in the `array` to `value` 
-  >To increase the size of the array, see {@link push} or use the `array` library 
+  >To increase the size of the array, see [push](#push-value-dest) or use the `array` library 
 
 
 
@@ -178,7 +178,7 @@ Delete the key-value record matching `key` from the dictionary `dict`
 Updates the variable 'key' to the value 'value' 
   >'update' updates the value for the variable `key` in the closest ancestor scope.
   >If a variable with the name `key` already exists in the current scope, then
-  >`update` throws an error. You should use {@link set} instead for such cases.
+  >`update` throws an error. You should use [set](#set-key-value) instead for such cases.
   > 
 
 
@@ -212,7 +212,7 @@ Remove the element at the back of the array and return it
  
   - Returns: \<**Rule**\> TODO: This value cannot be used by browse and is only understood by the runtime. Provide a better value
 
-Define a new rule 'name'. The 'body' has access to two additional rules, {@link bind} and {@link return} used to take arguments and return a value 
+Define a new rule 'name'. The 'body' has access to two additional rules, [bind](#bind) and [return](#return-value) used to take arguments and return a value 
 
 
 
@@ -401,7 +401,7 @@ Get the length of the string or number of elements in an array
 
 
 
-## Scope `rule `
+## Scope `rule`
 
 
 
@@ -410,7 +410,7 @@ Get the length of the string or number of elements in an array
 
   - Returns: \<**any**\> nil
 
-**Only used within a {@link rule} body**
+**Only used within a [rule](#rule-name-body) body**
 'bind' lets the rule accept arguments. Strings passed to bind are used to
 assign variables that track the incoming values
  
@@ -434,13 +434,13 @@ assign variables that track the incoming values
  
   - Returns: \<**T**\> The value passed in, unchanged
 
-**Only used within a {@link rule} body**
+**Only used within a [rule](#rule-name-body) body**
 'return' is often used to make the return value for a rule explicit. It's often
 unnecessary however since every rule uses the last evaluated value in its body
 as the return value anyway.
  
   >The return rule doesn't work like `return` in other languages. `return` is just an
-  >alias for {@link id} since the last value in a RuleSet is the implicit return value of the
+  >alias for [id](#id-value) since the last value in a RuleSet is the implicit return value of the
   >RuleSet. For example
   >
   >```
