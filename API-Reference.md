@@ -86,7 +86,7 @@ Resolves to the value of the variable `key`
 ### `arr_get index array`
   - `index` \<**number**\> A valid 0-indexed position in the `array`
 
-  - `array` \<**arr<T>**\> The array to lookup
+  - `array` \<**arr\<T\>**\> The array to lookup
  
   - Returns: \<**T**\> The element at `index` in the `array`
 
@@ -98,7 +98,7 @@ Get the element at `index` in the `array`
 ### `dict_get key dict`
   - `key` \<**K**\> A valid key in the dictionary
 
-  - `dict` \<**dict<K, V> **\> The dictionary to lookup
+  - `dict` \<**dict\<K, V\>**\> The dictionary to lookup
  
   - Returns: \<**V**\> The value of `key` in the `dict` dictionary
 
@@ -128,7 +128,7 @@ sets to the value of the variable `key` to `value`
 
   - `value` \<**T**\> The value to set in the array
 
-  - `array` \<**arr<T>**\> The array to write to
+  - `array` \<**arr\<T\>**\> The array to write to
  
   - Returns: \<**T**\> The value
 
@@ -142,7 +142,7 @@ Set the element at `index` in the `array` to `value`
 
   - `value` \<**V**\> The value to set `key` to in the dictionary
 
-  - `dict` \<**dict<K, V> **\> The dictionary to write to
+  - `dict` \<**dict\<K, V\>**\> The dictionary to write to
  
   - Returns: \<**V**\> The value
 
@@ -164,7 +164,7 @@ Unset the variable 'key'
 ### `dict_unset key dict`
   - `key` \<**K**\> A valid key in dict
 
-  - `dict` \<**dict<K, V> **\> The dictionary to update
+  - `dict` \<**dict\<K, V\>**\> The dictionary to update
  
   - Returns: \<**V**\> The value from the deleted pair
 
@@ -191,7 +191,7 @@ Updates the variable 'key' to the value 'value'
 ### `push value dest`
   - `value` \<**T**\> The value to push
 
-  - `dest` \<**arr<T>**\> The array to push to
+  - `dest` \<**arr\<T\>**\> The array to push to
  
   - Returns: \<**number**\> The number of elements in the array after pushing to it
 
@@ -201,7 +201,7 @@ Push an element to the back of an array
 
 
 ### `pop dest`
-  - `dest` \<**arr<T>**\> The array to remove an element from
+  - `dest` \<**arr\<T\>**\> The array to remove an element from
  
   - Returns: \<**T**\> The value of the element removed
 
@@ -277,7 +277,9 @@ If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' 
   >If `else` and `elseRuleSet` are not provided, then nothing is evaluated if the `condition`
   >is falsy. The entire `if` rule will evaluate to `nil` in this case
   > 
-
+  ```
+  if ($grade > 60) then { print pass 
+  ```
 
 
 ### `for iterator body`
@@ -325,7 +327,7 @@ Evaluate a RuleSet. Optionally, inject variables and additional rules into the e
 ### `arr ruleset`
   - `ruleset` \<**RuleSet**\> The RuleSet used to instantiate the array
  
-  - Returns: \<**arr<any>**\> The array
+  - Returns: \<**arr\<any\>**\> The array
 
 Create an Array from a RuleSet 
   >`arr` creates a new array, and then evaluates the RuleSet
@@ -351,7 +353,7 @@ Create an Array from a RuleSet
 ### `dict ruleset`
   - `ruleset` \<**RuleSet**\> The RuleSet used to instantiate the dictionary
  
-  - Returns: \<**dict<K, V>**\> The dictionary
+  - Returns: \<**dict\<K, V\>**\> The dictionary
 
 Create a Dictionary from a RuleSet 
   >`dict` creates a new dictionary, and then evaluates the RuleSet
@@ -394,7 +396,7 @@ Serialize any value as a string
 
 
 ### `len value`
-  - `value` \<**string | array<any>**\> A string or array
+  - `value` \<**string | array\<any\>**\> A string or array
  
 
 
