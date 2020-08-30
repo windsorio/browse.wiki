@@ -1,4 +1,4 @@
-> This was generated using BrowseDoc which is still very much a work in progress
+>This was generated using BrowseDoc which is still very much a work in progress
 
 # Table of Contents
 
@@ -76,10 +76,10 @@ Returns whatever value is passed in. This is the _identity_ rule
   - Returns: \<any\> The value of `key`
 
 Resolves to the value of the variable `key` 
-  > The shorthand for this rule is `$<key>`. So, `$someVar` is the
-same as `(get someVar)`. The shorthand syntax is the preferred way to
-read a value.
-  
+  >The shorthand for this rule is `$<key>`. So, `$someVar` is the
+  >same as `(get someVar)`. The shorthand syntax is the preferred way to
+  >read a value.
+  >  
 
 
 
@@ -113,11 +113,11 @@ Get the value of `key` in the `dict` dictionary
   - Returns: \<T\> value
 
 sets to the value of the variable `key` to `value` 
-  > 'set' always creates/updates the variable in the immediate/local scope.
-If a variable with the same name exists in a higher scope, it will be
-'shadowed', not updated. To update a variable instead of creating a
-new one, use the {@link update} rule.
- 
+  >'set' always creates/updates the variable in the immediate/local scope.
+  >If a variable with the same name exists in a higher scope, it will be
+  >'shadowed', not updated. To update a variable instead of creating a
+  >new one, use the {@link update} rule.
+  > 
 
 
 
@@ -131,7 +131,7 @@ new one, use the {@link update} rule.
   - Returns: \<T\> The value
 
 Set the element at `index` in the `array` to `value` 
-  > To increase the size of the array, see {@link push} or use the `array` library 
+  >To increase the size of the array, see {@link push} or use the `array` library 
 
 
 
@@ -175,10 +175,10 @@ Delete the key-value record matching `key` from the dictionary `dict`
   - Returns: \<V\> value
 
 Updates the variable 'key' to the value 'value' 
-  > 'update' updates the value for the variable `key` in the closest ancestor scope.
-If a variable with the name `key` already exists in the current scope, then
-`update` throws an error. You should use {@link set} instead for such cases.
- 
+  >'update' updates the value for the variable `key` in the closest ancestor scope.
+  >If a variable with the name `key` already exists in the current scope, then
+  >`update` throws an error. You should use {@link set} instead for such cases.
+  > 
 
 
 
@@ -222,7 +222,7 @@ Define a new rule 'name'. The 'body' has access to two additional rules, {@link 
   - Returns: \<number\> ms
 
 Sleep for 'ms' milliseconds 
-  > This is a blocking rule 
+  >This is a blocking rule 
 
 
 
@@ -264,9 +264,9 @@ Print values to stdout
   - Returns: \<any\> The result of the RuleSet that was evaluated code. `nil` is no `else` claus is provided
 
 If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' rule set 
-  > If `else` and `elseRuleSet` are not provided, then nothing is evaluated if the `condition`
-is falsy. The entire `if` rule will evaluate to `nil` in this case
- 
+  >If `else` and `elseRuleSet` are not provided, then nothing is evaluated if the `condition`
+  >is falsy. The entire `if` rule will evaluate to `nil` in this case
+  > 
 
 
 
@@ -278,16 +278,16 @@ is falsy. The entire `if` rule will evaluate to `nil` in this case
   - Returns: \<nil\> nil (TODO: Should return the value of the last evaluated statement, or the number of iterations?)
 
 Execute the `body` while the `test` expressions in the `interator` do not fail 
-  > The contents of the iterator is split into multiple parts:
-* The very first rule is evaluated once, at the beginning, to setup the loop.
-  Usually used to set a iteration variable
-* The remaining rules, except the last rule, are evaulated at the start of each
-  rule. A `test` rule is available here that causes the loop to end if the first
-  argument passed to `test` is falsy
-* The last rule is run at the end of each loop, i.e. affter the `body` is evaluated,
-  but before the `test` rules (previous point) are evaluated again. Usually use to
-  increment the iteration variable defined in point 1
- 
+  >The contents of the iterator is split into multiple parts:
+  >* The very first rule is evaluated once, at the beginning, to setup the loop.
+  >  Usually used to set a iteration variable
+  >* The remaining rules, except the last rule, are evaulated at the start of each
+  >  rule. A `test` rule is available here that causes the loop to end if the first
+  >  argument passed to `test` is falsy
+  >* The last rule is run at the end of each loop, i.e. affter the `body` is evaluated,
+  >  but before the `test` rules (previous point) are evaluated again. Usually use to
+  >  increment the iteration variable defined in point 1
+  > 
   ```
   for { set i 2; test $i < 5; set i $i + 1 } { print loop $i } 
   ```
@@ -301,11 +301,11 @@ Execute the `body` while the `test` expressions in the `interator` do not fail
   - Returns: \<any\> The result of evaluating the ruleset
 
 Evaluate a RuleSet. Optionally, inject variables and additional rules into the evaluation context/scope 
-  > inject is used to add additional variables and rules that can be used by the Ruleset
-This is the "explicit" form of scope injection that's used to make a pleasant experience
-for someone using a given library. See `examples/advanced/custom_rules.browse` in the browse
-repo to see some good examples for this
- 
+  >inject is used to add additional variables and rules that can be used by the Ruleset
+  >This is the "explicit" form of scope injection that's used to make a pleasant experience
+  >for someone using a given library. See `examples/advanced/custom_rules.browse` in the browse
+  >repo to see some good examples for this
+  > 
   ```
   # See https://github.com/windsorio/browse/blob/master/examples/advanced/custom_rules.browse
    
@@ -318,13 +318,13 @@ repo to see some good examples for this
   - Returns: \<arr<any>\> The array
 
 Create an Array from a RuleSet 
-  > `arr` creates a new array, and then evaluates the RuleSet
-A rule called `el` is available inside this RuleSet. It takes one argument
-Each `el` call adds that element to the array before returning the final
-array.
-
-`e` and `_` are aliases for `el`
- 
+  >`arr` creates a new array, and then evaluates the RuleSet
+  >A rule called `el` is available inside this RuleSet. It takes one argument
+  >Each `el` call adds that element to the array before returning the final
+  >array.
+  >
+  >`e` and `_` are aliases for `el`
+  > 
   ```
   set a1 (arr { _ 1; _ 2; _ 3 })
   
@@ -344,13 +344,13 @@ array.
   - Returns: \<dict<K, V>\> The dictionary
 
 Create a Dictionary from a RuleSet 
-  > `dict` creates a new dictionary, and then evaluates the RuleSet
-A rule called `record` is available inside this RuleSet. It takes two arguments,
-a `key` and `value`. Each `record` call adds a new record to the dictionary
-mapping the `key` to the `value`. The final dictionary is `returned`.
-
-`r` and `_` are aliases for `record`
- 
+  >`dict` creates a new dictionary, and then evaluates the RuleSet
+  >A rule called `record` is available inside this RuleSet. It takes two arguments,
+  >a `key` and `value`. Each `record` call adds a new record to the dictionary
+  >mapping the `key` to the `value`. The final dictionary is `returned`.
+  >
+  >`r` and `_` are aliases for `record`
+  > 
   ```
   set o1 (dict { _ k1 v1; _ k2 v2 })
   
@@ -406,21 +406,21 @@ Get the length of the string or number of elements in an array
 'bind' lets the rule accept arguments. Strings passed to bind are used to
 assign variables that track the incoming values
  
-  > The {@link return} rule doesn't work like `return` in other languages. `return` is just an
-alias for {@link id} since the last value in a RuleSet is the implicit return value of the
-RuleSet. For example
-
-```
-rule f {
-  return foo
-  return bar
-}
-```
-
-In browse, this is valid and the return value is "bar". `return foo` is the same as `id foo`
-Which basically does nothing (a.k.a it's a no-op). and the last rule in the body evaluates to
-"bar"
- 
+  >The {@link return} rule doesn't work like `return` in other languages. `return` is just an
+  >alias for {@link id} since the last value in a RuleSet is the implicit return value of the
+  >RuleSet. For example
+  >
+  >```
+  >rule f {
+  >  return foo
+  >  return bar
+  >}
+  >```
+  >
+  >In browse, this is valid and the return value is "bar". `return foo` is the same as `id foo`
+  >Which basically does nothing (a.k.a it's a no-op). and the last rule in the body evaluates to
+  >"bar"
+  > 
   ```
   # take 2 arguments and return the sum
   rule add { bind x y; return $x + $y }
