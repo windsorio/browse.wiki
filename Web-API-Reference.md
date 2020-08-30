@@ -8,7 +8,7 @@ browse --web
 browse --web ./script.browse
 ```
 
-## To turn off headless mode for the browser, just set a global called `headless` to `false` at the start of your code:
+To turn off headless mode for the browser, just set a global called `headless` to `false` at the start of your code:
 
 ```bash
 set headless false
@@ -19,17 +19,16 @@ page ...
 # A Complete Example
 
 ```
-page https://en.wikipedia.org/wiki/:page {
-  wait `#firstHeading` # wait for the heading
-  click `#toc a` # click on the first link in the table of contents
-  print $url
-  crawl `a` # traverse every link
+page https://en.wikipedia.org/wiki/:slug {
+  @string title `#firstHeading`
+  @arr(string) paragraphs `div.mw-parser-output`
+  out title paragraphs
+  crawl `a`
 }
-
-visit https://en.wikipedia.org/wiki/Covid_19
+visit https://en.wikipedia.org/wiki/Kevin_Bacon
 ```
 
-Let's unpack the example with the API reference below
+Let's unpack the example with the API reference below. Also, please check the `examples` folder in this repo for a ways to use the Web API
 
 # Rules
 
@@ -43,7 +42,7 @@ If any handlers have been setup (using `page`), then that RuleSet is evaluated b
 
 > Note: When used inside a script (not the `repl`), you must have a handler defined to do anything useful
 > with the browser window. If no handlers match, nothing will happen.
-> However, when used inside the repl, we setup a special page that's available throughout the repl context
+> However, when used inside the repl, we setup a special page that's available throughout the repl session
 > and visit calls this lets you easily prototype actions using the repl before porting it over to a script
 
 > Additionally, when run inside a repl, the browser doesn't use headless mode to make it easier to prototype
@@ -98,9 +97,9 @@ page https://www.linkedin.com/in/:username ...
 # Inside the handler, the `username` can be accessed using the `$username` variable
 ```
 
-To make a segment optional, just wrap it in `(` and `)`
+To make a segment optional, just wrap it in `(` and `)` (if using implicit strings, escape the `(` and `)` with `\(` and `\)`)
 ```bash
-page https://example.com/(:page) ...
+page "https://example.com/(:page)" ...
 # this will match 
 #   https://example.com/       (`$page` is set to `nil`)
 #   https://example.com/path   (`$page` is set to `"path"`)
@@ -109,7 +108,7 @@ page https://example.com/(:page) ...
 You can also use `*` as a wild card to consume anything at all. It's only really useful as the last character in a pattern
 
 ```bash
-page https://en.wikipedia.org(/*) ...
+page "https://en.wikipedia.org(/*)" ...
 # this will match any page on the english version of wikipedia
 # https://en.wikipedia.org/
 # https://en.wikipedia.org/wiki
@@ -126,10 +125,7 @@ The handler is executed in a special page scope, that has access to the Rules li
 
 ## `@number <string: key> <string: selector>`
 
-Get the textContent of the first element that matches the css `selector` and attempt to parse it as a number. If textContent is null or can't be parsed as a number, innerText will be used. If both textContext and innerText are null or can't be parsed as numbers, this function will throw an error (For values that are possibly null or non-numeric see `@number?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
-
-
-> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@number` call passes in `url` as the `key`, the value will be overwritten internally.
+Get the `textContent` of the first element that matches the css `selector` and attempt to parse it as a number. If `textContent` is `null` or can't be parsed as a number, `innerText` will be used. If both `textContext` and `innerText` are `null` or can't be parsed as numbers, this rule will throw an error. (For values that are optional, use `@number?` to silence the error and use `nil` as the value). This data will be stored into a variable called `key`.
 
 ### Example
 
@@ -141,9 +137,7 @@ page ... {
 
 ## `@string <string: key> <string: selector>`
 
-Get the textContent of the first element that matches the css `selector`. If textContent is null, innerText will be used. If both textContext and innerText are null, this function will throw an error (For values which are possibly null see `@string?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
-
-> Note: The `key` `url` is used to store the href of the page in which the data was gathered. If an `@string` call passes in `url` as the `key`, the value from the `selector` will be overwritten internally and the @string call will appear to do nothing.
+Get the `textContent` of the first element that matches the css `selector`. If `textContent` is `null` or empty, `innerText` will be used. If both `textContext` and `innerText` are `null` or empty, this rule will throw an error. (For values that are optional, use `@string?` to silence the error and use `nil` as the value). This data will be stored into a variable called `key`.
 
 ### Example
 
@@ -155,7 +149,7 @@ page ... {
 
 ## `@url <string: key> <string: selector>`
 
-Get the href of the first element that matches the css `selector` If href is null this function will throw an error (For values that are possibly null see `@url?`). This data will be stored internally using the `key` string in the nearest page scope. At the end of the page scope, all of the data collected since the page scope started will be outputted. The default output is console.log() but this can be changed (see `config`).
+Get the `href` of the first element that matches the css `selector`. If `href` is `null` this rule will throw an error. (For values that are optional, use `@url?` to silence the error and use `nil` as the value). This data will be stored into a variable called `key`.
 
 ### Example
 
@@ -164,6 +158,14 @@ page ... {
   @url website `.product-metrics__stat--website`
 }
 ```
+
+## `@arr(string) <string: key> <string: selector>`
+
+* The string option indicates whether the `@string` extractor should be used for each element. Currently this is the only option so make sure to set this to true
+
+Get the values, using the selected extractor, for every element that matches the css `selector`. An array with this data will be stored into a variable called `key`.
+
+### [Example](https://github.com/windsorio/browse/blob/11dd611f1b8e5b8e879205889449756149341ac6/examples/web/wikipedia.browse#L6)
 
 ## `click <string: selector>`
 
@@ -179,12 +181,12 @@ page ... {
 
 ## `config <RuleSet: rules>`
 
-Config executes the rules from the passed in ruleset normally, with the exception of set rules which, instead of setting local variables, set ```config variables``` in the nearest page scope.
+Config executes the rules from the passed in ruleset normally, with the exception of `set` rules which, instead of setting local variables, sets "config variables" for the page.
 
 ### `Config Variables`
 * `output` 
   - `<string>` 
-  - The name of the output file that stored data should be written to (To learn about stored data see `@string`, `@number`, ...).
+  - The name of the output file that JSON data should be written to instead of 'stdout'
 
 ### Example
 
@@ -192,7 +194,7 @@ Config executes the rules from the passed in ruleset normally, with the exceptio
 page https://www.thegazette.co.uk/:ignore/issue/:ignore/page/:page {
   ...
   config {
-    set output "/home/foo/bar/data.txt"
+    set output "/home/foo/bar/" + $page + ".txt"
   }
   ...
 }
