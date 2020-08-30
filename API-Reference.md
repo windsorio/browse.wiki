@@ -28,205 +28,442 @@
   - [Rule: import](#import)
   - [Rule: string](#string)
   - [Rule: len](#len)
-- [Scope: Browser](#Browser)
-  - [Rule: Page](#Page)
-  - [Rule: Visit](#Visit)
+- [Scope: rule ](#rule )
+  - [Rule: bind ](#bind )
+- [Scope: Browser ](#Browser )
+  - [Rule: Page ](#Page )
+  - [Rule: Visit ](#Visit )
 - [Scope: page](#page)
   - [Config: output](#output)
   - [Config: writeStream](#writeStream)
-## std
-The root scope that contains all the basic/standard rules and variables
-### Rules
-- ### help:
-  - Run `help` in a repl, or add it to your code during debugging, to learn about all the rules you can use in a scope
-- ### scope:
-  - Internal: this dumps the current JS scope to stdout for debugging
-- ### id:
-  - Returns whatever value is passed in. This is the _identity_ rule
-  - #### Parameters:
-    - **value** ( *T* )  Any value
-  - #### Returns
-      - ( *T* ) The value passed in
-- ### get:
-  - Resolves to the value of the variable `key`
-  - #### Parameters:
-    - **key** ( *string* )  An identifer
-  - #### Returns
-      - ( *any* ) The value of
-  - #### Additional Notes
-      > The shorthand for this rule is `$<key>`. So, `$someVar` is the same as `(get someVar)`. The shorthand syntax is the preferred way to read a value.
-- ### arr_get:
-  - Get the element at `index` in the `array`
-  - #### Parameters:
-    - **index** ( *number* )  A valid 0-indexed position in the `array` 
-    - **array** ( *arr<T>* )  The array to lookup
-  - #### Returns
-      - ( *T* ) The element at
-- ### dict_get:
-  - Get the value of `key` in the `dict` dictionary
-  - #### Parameters:
-    - **key** ( *K* )  A valid key in the dictionary 
-  - #### Returns
-      - ( *V* ) The value of
-- ### set:
-  - sets to the value of the variable `key` to `value`
-  - #### Parameters:
-    - **key** ( *string* )  An identifer (a.k.a variable name) 
-    - **value** ( *T* )  The value to set the variable to
-  - #### Returns
-      - ( *T* ) value
-  - #### Additional Notes
-      > 'set' always creates/updates the variable in the immediate/local scope. If a variable with the same name exists in a higher scope, it will be 'shadowed', not updated. To update a variable instead of creating a new one, use the {@link update
-- ### arr_set:
-  - Set the element at `index` in the `array` to `value`
-  - #### Parameters:
-    - **index** ( *number* )  A valid 0-indexed position in the `array` 
-    - **value** ( *T* )  The value to set in the array 
-    - **array** ( *arr<T>* )  The array to write to
-  - #### Returns
-      - ( *T* ) The value
-  - #### Additional Notes
-      > To increase the size of the array, see {@link push
-- ### dict_set:
-  - Set the value of `key` in the `dict` dictionary
-  - #### Parameters:
-    - **key** ( *K* )  The key in the dictionary to set 
-    - **value** ( *V* )  The value to set `key` to in the dictionary 
-  - #### Returns
-      - ( *V* ) The value
-- ### unset:
-  - Unset the variable 'key'
-  - #### Parameters:
-    - **key** ( *string* )  An identifer
-  - #### Returns
-      - ( *any* ) The value stored in the variable key
-- ### dict_unset:
-  - Delete the key-value record matching `key` from the dictionary `dict`
-  - #### Parameters:
-    - **key** ( *K* )  A valid key in dict 
-  - #### Returns
-      - ( *V* ) The value from the deleted pair
-- ### update:
-  - Updates the variable 'key' to the value 'value'
-  - #### Parameters:
-    - **key** ( *string* )  An identifer (a.k.a variable name) 
-    - **value** ( *V* )  The value to set the variable to
-  - #### Returns
-      - ( *V* ) value
-  - #### Additional Notes
-      > 'update' updates the value for the variable `key` in the closest ancestor scope. If a variable with the name `key` already exists in the current scope, then `update` throws an error. You should use {@link set
-- ### push:
-  - Push an element to the back of an array
-  - #### Parameters:
-    - **value** ( *T* )  The value to push 
-    - **dest** ( *arr<T>* )  The array to push to
-  - #### Returns
-      - ( *number* ) The number of elements in the array after pushing to it
-- ### pop:
-  - Remove the element at the back of the array and return it
-  - #### Parameters:
-    - **dest** ( *arr<T>* )  The array to remove an element from
-  - #### Returns
-      - ( *T* ) The value of the element removed
-- ### rule:
-  - Define a new rule 'name'. The 'body' has access to two additional rules, {@link bind
-  - #### Parameters:
-    - **name** ( *string* )  An identifer to name the rule 
-    - **body** ( *RuleSet* )  The behavior that should be executed when rule is called with arguments
-  - #### Returns
-      - ( *Rule* ) TODO
-- ### sleep:
-  - Sleep for 'ms' milliseconds
-  - #### Parameters:
-    - **ms** ( *number* )  The number of milliseconds to sleep for
-  - #### Returns
-      - ( *number* ) ms
-  - #### Additional Notes
-      > This is a blocking rule
-- ### print:
-  - Print values to stdout
-  - #### Parameters:
 
-  - #### Returns
-      - ( *any* ) The value of the last argument passed to print
-  - #### example
-      ```
-      # Hello World print Hello World # Since 'print' evaluates to the last argument passed in, it makes # it easy to compose `print` when debuggin complicated expressions rule fact { bind x if $x <= 1 then { return $x```
-- ### if:
-  - If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' rule set
-  - #### Parameters:
-    - **condition** ( *any* )  The condition to test 
-    - **thenRuleSet** ( *RuleSet* )  The ruleset that will be executed if condition evaluates to true ?
-    - **elseRuleSet** ( *RuleSet* )  The ruleset that will be executed if condition evaluates to false
-  - #### Returns
-      - ( *any* ) The result of the RuleSet that was evaluated code
-  - #### Additional Notes
-      > If `else` and `elseRuleSet` are not provided, then nothing is evaluated if the `condition` is falsy. The entire `if` rule will evaluate to `nil` in this case
-- ### for:
-  - Execute the `body` while the `test` expressions in the `interator` do not fail
-  - #### Parameters:
-    - **iterator** ( *RuleSet* )  The iteration criteria 
-    - **body** ( *RuleSet* )  The body of the loop
-  - #### Returns
-      - ( *nil* ) nil
-  - #### example
-      ```
-      for { set i 2; test $i < 5; set i $i + 1```
-  - #### Additional Notes
-      > The contents of the iterator is split into multiple parts: The very first rule is evaluated once, at the beginning, to setup the loop. Usually used to set a iteration variable The remaining rules, except the last rule, are evaulated at the start of each rule. A `test` rule is available here that causes the loop to end if the first argument passed to `test` is falsy The last rule is run at the end of each loop, i.e. affter the `body` is evaluated, but before the `test` rules (previous point) are evaluated again. Usually use to increment the iteration variable defined in point 1
-- ### eval:
-  - Evaluate a RuleSet. Optionally, inject variables and additional rules into the evaluation context/scope
-  - #### Parameters:
-    - **ruleset** ( *RuleSet* )  The RuleSet to evaluate ?
-    - **inject** ( *RuleSet* )  A RuleSet that is evaluated in the scope before the ruleset is evaluated
-  - #### Returns
-      - ( *any* ) The result of evaluating the ruleset
-  - #### example
-      ```
-      # See https://github.com/windsorio/browse/blob/master/examples/advanced/custom_rules.browse```
-  - #### Additional Notes
-      > inject is used to add additional variables and rules that can be used by the Ruleset This is the "explicit" form of scope injection that's used to make a pleasant experience for someone using a given library. See `examples/advanced/custom_rules.browse` in the browse repo to see some good examples for this
-- ### arr:
-  - Create an Array from a RuleSet
-  - #### Parameters:
-    - **ruleset** ( *RuleSet* )  The RuleSet used to instantiate the array
-  - #### Returns
-      - ( *any* ) arr
-  - #### example
-      ```
-      set a1 (arr { _ 1; _ 2; _ 3```
-  - #### Additional Notes
-      > `arr` creates a new array, and then evaluates the RuleSet A rule called `el` is available inside this RuleSet. It takes one argument Each `el` call adds that element to the array before returning the final array. `e` and `_` are aliases for `el`
-- ### dict:
-  - Create a Dictionary from a RuleSet
-  - #### Parameters:
-    - **ruleset** ( *RuleSet* )  The RuleSet used to instantiate the dictionary
-  - #### Returns
-      - ( *any* ) dict
-  - #### example
-      ```
-      set o1 (dict { _ k1 v1; _ k2 v2```
-  - #### Additional Notes
-      > `dict` creates a new dictionary, and then evaluates the RuleSet A rule called `record` is available inside this RuleSet. It takes two arguments, a `key` and `value`. Each `record` call adds a new record to the dictionary mapping the `key` to the `value`. The final dictionary is `returned`. `r` and `_` are aliases for `record`
-- ### import:
-  - Import a module. Read the [Browse Modules](#) guide for more info (TODO)
-- ### string:
-  - Serialize any value as a string
-  - #### Parameters:
-    - **value** ( *any* )  Any value
-- ### len:
-  - Get the length of the string or number of elements in an array
-  - #### Parameters:
+## Scope `std`
 
-## Browser
-A scope containing all the web-scraping rules and variables
+This scope is available to every program and consists of all the core rules to write useful browse programs 
+
 ### Rules
-- ### Page:
-  - Instantiates a page definition which matches on the url-pattern passed in as the first argument, and which executes the rule set passed in as the second argument on every matching page
-- ### Visit:
-  - Open a new tab/page with the given url and checks for matches on that URL. If there are matches the corresponding ruleSets will be run. If there is no match The new tab/page is opened in the browser scope and no actions will be taken
-## page
-A scope accessible within a `page` RuleSet
+### `help`
+
+
+
+Run `help` in a repl, or add it to your code during debugging, to learn about all the rules you can use in a scope
+
+
+
+
+### `scope`
+
+
+
+Internal: this dumps the current JS scope to stdout for debugging
+
+
+
+
+### `id value`
+  - `value` \<T\>  Any value
+ 
+  - Returns: \<T\> The value passed in, unchanged
+
+Returns whatever value is passed in. This is the _identity_ rule 
+
+
+
+
+### `get key`
+  - `key` \<string\>  An identifer
+ 
+  - Returns: \<any\> The value of `key`
+
+Resolves to the value of the variable `key` 
+  > The shorthand for this rule is `$<key>`. So, `$someVar` is the
+same as `(get someVar)`. The shorthand syntax is the preferred way to
+read a value.
+  
+
+
+
+### `arr_get index array`
+  - `index` \<number\>  A valid 0-indexed position in the `array`
+
+  - `array` \<arr<T>\>  The array to lookup
+ 
+  - Returns: \<T\> The element at `index` in the `array`
+
+Get the element at `index` in the `array` 
+
+
+
+
+### `dict_get key`
+  - `key` \<K\>  A valid key in the dictionary
+
+  - Returns: \<V\> The value of `key` in the `dict` dictionary
+
+Get the value of `key` in the `dict` dictionary 
+
+
+
+
+### `set key value`
+  - `key` \<string\>  An identifer (a.k.a variable name)
+
+  - `value` \<T\>  The value to set the variable to
+ 
+  - Returns: \<T\> value
+
+sets to the value of the variable `key` to `value` 
+  > 'set' always creates/updates the variable in the immediate/local scope.
+If a variable with the same name exists in a higher scope, it will be
+'shadowed', not updated. To update a variable instead of creating a
+new one, use the {@link update} rule.
+ 
+
+
+
+### `arr_set index value array`
+  - `index` \<number\>  A valid 0-indexed position in the `array`
+
+  - `value` \<T\>  The value to set in the array
+
+  - `array` \<arr<T>\>  The array to write to
+ 
+  - Returns: \<T\> The value
+
+Set the element at `index` in the `array` to `value` 
+  > To increase the size of the array, see {@link push} or use the `array` library 
+
+
+
+### `dict_set key value`
+  - `key` \<K\>  The key in the dictionary to set
+
+  - `value` \<V\>  The value to set `key` to in the dictionary
+
+  - Returns: \<V\> The value
+
+Set the value of `key` in the `dict` dictionary 
+
+
+
+
+### `unset key`
+  - `key` \<string\>  An identifer
+ 
+  - Returns: \<any\> The value stored in the variable key
+
+Unset the variable 'key' 
+
+
+
+
+### `dict_unset key`
+  - `key` \<K\>  A valid key in dict
+
+  - Returns: \<V\> The value from the deleted pair
+
+Delete the key-value record matching `key` from the dictionary `dict` 
+
+
+
+
+### `update key value`
+  - `key` \<string\>  An identifer (a.k.a variable name)
+
+  - `value` \<V\>  The value to set the variable to
+ 
+  - Returns: \<V\> value
+
+Updates the variable 'key' to the value 'value' 
+  > 'update' updates the value for the variable `key` in the closest ancestor scope.
+If a variable with the name `key` already exists in the current scope, then
+`update` throws an error. You should use {@link set} instead for such cases.
+ 
+
+
+
+### `push value dest`
+  - `value` \<T\>  The value to push
+
+  - `dest` \<arr<T>\>  The array to push to
+ 
+  - Returns: \<number\> The number of elements in the array after pushing to it
+
+Push an element to the back of an array 
+
+
+
+
+### `pop dest`
+  - `dest` \<arr<T>\>  The array to remove an element from
+ 
+  - Returns: \<T\> The value of the element removed
+
+Remove the element at the back of the array and return it 
+
+
+
+
+### `rule name body`
+  - `name` \<string\>  An identifer to name the rule
+
+  - `body` \<RuleSet\>  The behavior that should be executed when rule is called with arguments
+ 
+  - Returns: \<Rule\> TODO: This value cannot be used by browse and is only understood by the runtime. Provide a better value
+
+Define a new rule 'name'. The 'body' has access to two additional rules, {@link bind} and {@link return} used to take arguments and return a value 
+
+
+
+
+### `sleep ms`
+  - `ms` \<number\>  The number of milliseconds to sleep for
+ 
+  - Returns: \<number\> ms
+
+Sleep for 'ms' milliseconds 
+  > This is a blocking rule 
+
+
+
+### `print`
+
+  - Returns: \<any\> The value of the last argument passed to print
+
+Print values to stdout 
+
+  ```
+  # Hello World
+  print Hello World
+  
+  # Since 'print' evaluates to the last argument passed in, it makes
+  # it easy to compose `print` when debuggin complicated expressions
+  rule fact {
+       bind x
+       if $x <= 1 then { return $x } else {
+          return (print $x + '! =' $x * (fact $x - 1))
+       }
+  }
+  fact 4
+  
+  # output =
+  # 2! = 2
+  # 3! = 6
+  # 4! = 24
+   
+  ```
+
+
+### `if condition thenRuleSet elseRuleSet`
+  - `condition` \<any\>  The condition to test
+
+  - `thenRuleSet` \<RuleSet\>  The ruleset that will be executed if condition evaluates to true
+?
+  - `elseRuleSet` \<RuleSet\>  The ruleset that will be executed if condition evaluates to false
+ 
+  - Returns: \<any\> The result of the RuleSet that was evaluated code. `nil` is no `else` claus is provided
+
+If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' rule set 
+  > If `else` and `elseRuleSet` are not provided, then nothing is evaluated if the `condition`
+is falsy. The entire `if` rule will evaluate to `nil` in this case
+ 
+
+
+
+### `for iterator body`
+  - `iterator` \<RuleSet\>  The iteration criteria
+
+  - `body` \<RuleSet\>  The body of the loop
+ 
+  - Returns: \<nil\> nil (TODO: Should return the value of the last evaluated statement, or the number of iterations?)
+
+Execute the `body` while the `test` expressions in the `interator` do not fail 
+  > The contents of the iterator is split into multiple parts:
+* The very first rule is evaluated once, at the beginning, to setup the loop.
+  Usually used to set a iteration variable
+* The remaining rules, except the last rule, are evaulated at the start of each
+  rule. A `test` rule is available here that causes the loop to end if the first
+  argument passed to `test` is falsy
+* The last rule is run at the end of each loop, i.e. affter the `body` is evaluated,
+  but before the `test` rules (previous point) are evaluated again. Usually use to
+  increment the iteration variable defined in point 1
+ 
+  ```
+  for { set i 2; test $i < 5; set i $i + 1 } { print loop $i } 
+  ```
+
+
+### `eval ruleset inject`
+  - `ruleset` \<RuleSet\>  The RuleSet to evaluate
+?
+  - `inject` \<RuleSet\>  A RuleSet that is evaluated in the scope before the ruleset is evaluated
+ 
+  - Returns: \<any\> The result of evaluating the ruleset
+
+Evaluate a RuleSet. Optionally, inject variables and additional rules into the evaluation context/scope 
+  > inject is used to add additional variables and rules that can be used by the Ruleset
+This is the "explicit" form of scope injection that's used to make a pleasant experience
+for someone using a given library. See `examples/advanced/custom_rules.browse` in the browse
+repo to see some good examples for this
+ 
+  ```
+  # See https://github.com/windsorio/browse/blob/master/examples/advanced/custom_rules.browse
+   
+  ```
+
+
+### `arr ruleset`
+  - `ruleset` \<RuleSet\>  The RuleSet used to instantiate the array
+ 
+  - Returns: \<arr<any>\> The array
+
+Create an Array from a RuleSet 
+  > `arr` creates a new array, and then evaluates the RuleSet
+A rule called `el` is available inside this RuleSet. It takes one argument
+Each `el` call adds that element to the array before returning the final
+array.
+
+`e` and `_` are aliases for `el`
+ 
+  ```
+  set a1 (arr { _ 1; _ 2; _ 3 })
+  
+  # nested arrays
+  set a2 (arr {
+    _ (arr {
+      _ 1
+    })
+  })
+   
+  ```
+
+
+### `dict ruleset`
+  - `ruleset` \<RuleSet\>  The RuleSet used to instantiate the dictionary
+ 
+  - Returns: \<dict<K, V>\> The dictionary
+
+Create a Dictionary from a RuleSet 
+  > `dict` creates a new dictionary, and then evaluates the RuleSet
+A rule called `record` is available inside this RuleSet. It takes two arguments,
+a `key` and `value`. Each `record` call adds a new record to the dictionary
+mapping the `key` to the `value`. The final dictionary is `returned`.
+
+`r` and `_` are aliases for `record`
+ 
+  ```
+  set o1 (dict { _ k1 v1; _ k2 v2 })
+  
+  # nested dictionaries
+  set o2 (dict {
+    _ k1 (dict {
+      _ k2 v2
+    })
+  })
+   
+  ```
+
+
+### `import`
+
+
+
+Import a module. Read the [Browse Modules](#) guide for more info (TODO) 
+
+
+
+
+### `string value`
+  - `value` \<any\>  Any value
+ 
+
+
+Serialize any value as a string 
+
+
+
+
+### `len`
+
+
+
+Get the length of the string or number of elements in an array 
+
+
+
+
+
+## Scope `rule `
+
+
+
+### Rules
+### `bind `
+
+  - Returns: \<any\> nil
+
+**Only used within a {@link rule} body**
+'bind' lets the rule accept arguments. Strings passed to bind are used to
+assign variables that track the incoming values
+ 
+  > The {@link return} rule doesn't work like `return` in other languages. `return` is just an
+alias for {@link id} since the last value in a RuleSet is the implicit return value of the
+RuleSet. For example
+
+```
+rule f {
+  return foo
+  return bar
+}
+```
+
+In browse, this is valid and the return value is "bar". `return foo` is the same as `id foo`
+Which basically does nothing (a.k.a it's a no-op). and the last rule in the body evaluates to
+"bar"
+ 
+  ```
+  # take 2 arguments and return the sum
+  rule add { bind x y; return $x + $y }
+  
+  # accept options
+  rule add2 {
+    bind(print) x y
+    set z $x + $y
+    if $print then { print $z } else { return $z }
+  }
+   
+  ```
+
+
+
+## Scope `Browser `
+
+A scope containing all the web-scraping rules and variables 
+
+### Rules
+### `Page `
+
+
+
+Instantiates a page definition which matches on the url-pattern passed in as the first argument, and which executes the rule set passed in as the second argument on every matching page 
+
+
+
+
+### `Visit `
+
+
+
+Open a new tab/page with the given url and checks for matches on that URL. If there are matches the corresponding ruleSets will be run. If there is no match The new tab/page is opened in the browser scope and no actions will be taken 
+
+
+
+
+
+## Scope `page`
+
+A scope accessible within a `page` RuleSet 
+
 ### Config
 - #### output
 ( *string* ) The file to output to
