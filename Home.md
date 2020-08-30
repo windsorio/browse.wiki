@@ -2,6 +2,7 @@ browse is a language used to build expressive libraries. The main library and us
 
 browse is a unique but simple to learn language that resembles `bash`
 To get started:
+* Check the [README](https://github.com/windsorio/browse#readme) for installation instructions to get browse setup on your machine
 * Check out the **Getting Started** page to learn the language basics.
 * Check the [examples](https://github.com/windsorio/browse/tree/master/examples) for plenty more things you can do. We put a lot of time into these so they are the best way to dive into Browse
 * The **API Reference** explains all the built in rules that browse supports, and is all you need to follow the [basic](https://github.com/windsorio/browse/tree/master/examples/basic) examples
