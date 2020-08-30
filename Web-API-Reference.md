@@ -167,6 +167,12 @@ Get the values, using the selected extractor, for every element that matches the
 
 ### [Example](https://github.com/windsorio/browse/blob/11dd611f1b8e5b8e879205889449756149341ac6/examples/web/wikipedia.browse#L6)
 
+## `out <...string: variables>`
+
+Set the output of the page call to a JSON object that includes key-value pairs using the variable names provided. This is primary rule used for web scraping
+
+### [Example 1](https://github.com/windsorio/browse/blob/11dd611f1b8e5b8e879205889449756149341ac6/examples/web/thegazette.browse#L20-L24)
+
 ## `click <string: selector>`
 
 Click on the first element that matches the css `selector`. Any valid [CSS Selector](https://www.w3schools.com/cssref/css_selectors.asp) can be used.
@@ -181,9 +187,9 @@ page ... {
 
 ## `config <RuleSet: rules>`
 
-Config executes the rules from the passed in ruleset normally, with the exception of `set` rules which, instead of setting local variables, sets "config variables" for the page.
+Config executes a ruleset with an overloaded implementation of `set` which sets the below configuration options for the page.
 
-### `Config Variables`
+### Config Options
 * `output` 
   - `<string>` 
   - The name of the output file that JSON data should be written to instead of 'stdout'
