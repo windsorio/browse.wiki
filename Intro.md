@@ -1,3 +1,5 @@
+# Learn X in Y Minutes
+
 > Note: Since github markdown doesn't have support for browse just yet, we're using the bash syntax highlighter below 
 > which works pretty well for the comments but does cause a bunch of other issues, so don't get confused by the coloring below
 
