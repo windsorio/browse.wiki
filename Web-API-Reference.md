@@ -8,6 +8,14 @@ browse --web
 browse --web ./script.browse
 ```
 
+## To turn off headless mode for the browser, just set a global called `headless` to `false` at the start of your code:
+
+```bash
+set headless false
+
+page ...
+```
+
 # A Complete Example
 
 ```
