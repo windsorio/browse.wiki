@@ -61,9 +61,9 @@ Internal: this dumps the current JS scope to stdout for debugging
 
 
 ### `id value`
-  - `value` \<T\> Any value
+  - `value` \<**T**\> Any value
  
-  - Returns: \<T\> The value passed in, unchanged
+  - Returns: \<**T**\> The value passed in, unchanged
 
 Returns whatever value is passed in. This is the _identity_ rule 
 
@@ -71,9 +71,9 @@ Returns whatever value is passed in. This is the _identity_ rule
 
 
 ### `get key`
-  - `key` \<string\> An identifer
+  - `key` \<**string**\> An identifer
  
-  - Returns: \<any\> The value of `key`
+  - Returns: \<**any**\> The value of `key`
 
 Resolves to the value of the variable `key` 
   >The shorthand for this rule is `$<key>`. So, `$someVar` is the
@@ -84,11 +84,11 @@ Resolves to the value of the variable `key`
 
 
 ### `arr_get index array`
-  - `index` \<number\> A valid 0-indexed position in the `array`
+  - `index` \<**number**\> A valid 0-indexed position in the `array`
 
-  - `array` \<arr<T>\> The array to lookup
+  - `array` \<**arr<T>**\> The array to lookup
  
-  - Returns: \<T\> The element at `index` in the `array`
+  - Returns: \<**T**\> The element at `index` in the `array`
 
 Get the element at `index` in the `array` 
 
@@ -96,11 +96,11 @@ Get the element at `index` in the `array`
 
 
 ### `dict_get key dict`
-  - `key` \<K\> A valid key in the dictionary
+  - `key` \<**K**\> A valid key in the dictionary
 
-  - `dict` \<dict<K, V> \> The dictionary to lookup
+  - `dict` \<**dict<K, V> **\> The dictionary to lookup
  
-  - Returns: \<V\> The value of `key` in the `dict` dictionary
+  - Returns: \<**V**\> The value of `key` in the `dict` dictionary
 
 Get the value of `key` in the `dict` dictionary 
 
@@ -108,11 +108,11 @@ Get the value of `key` in the `dict` dictionary
 
 
 ### `set key value`
-  - `key` \<string\> An identifer (a.k.a variable name)
+  - `key` \<**string**\> An identifer (a.k.a variable name)
 
-  - `value` \<T\> The value to set the variable to
+  - `value` \<**T**\> The value to set the variable to
  
-  - Returns: \<T\> value
+  - Returns: \<**T**\> value
 
 sets to the value of the variable `key` to `value` 
   >'set' always creates/updates the variable in the immediate/local scope.
@@ -124,13 +124,13 @@ sets to the value of the variable `key` to `value`
 
 
 ### `arr_set index value array`
-  - `index` \<number\> A valid 0-indexed position in the `array`
+  - `index` \<**number**\> A valid 0-indexed position in the `array`
 
-  - `value` \<T\> The value to set in the array
+  - `value` \<**T**\> The value to set in the array
 
-  - `array` \<arr<T>\> The array to write to
+  - `array` \<**arr<T>**\> The array to write to
  
-  - Returns: \<T\> The value
+  - Returns: \<**T**\> The value
 
 Set the element at `index` in the `array` to `value` 
   >To increase the size of the array, see {@link push} or use the `array` library 
@@ -138,13 +138,13 @@ Set the element at `index` in the `array` to `value`
 
 
 ### `dict_set key value dict`
-  - `key` \<K\> The key in the dictionary to set
+  - `key` \<**K**\> The key in the dictionary to set
 
-  - `value` \<V\> The value to set `key` to in the dictionary
+  - `value` \<**V**\> The value to set `key` to in the dictionary
 
-  - `dict` \<dict<K, V> \> The dictionary to write to
+  - `dict` \<**dict<K, V> **\> The dictionary to write to
  
-  - Returns: \<V\> The value
+  - Returns: \<**V**\> The value
 
 Set the value of `key` in the `dict` dictionary 
 
@@ -152,9 +152,9 @@ Set the value of `key` in the `dict` dictionary
 
 
 ### `unset key`
-  - `key` \<string\> An identifer
+  - `key` \<**string**\> An identifer
  
-  - Returns: \<any\> The value stored in the variable key
+  - Returns: \<**any**\> The value stored in the variable key
 
 Unset the variable 'key' 
 
@@ -162,11 +162,11 @@ Unset the variable 'key'
 
 
 ### `dict_unset key dict`
-  - `key` \<K\> A valid key in dict
+  - `key` \<**K**\> A valid key in dict
 
-  - `dict` \<dict<K, V> \> The dictionary to update
+  - `dict` \<**dict<K, V> **\> The dictionary to update
  
-  - Returns: \<V\> The value from the deleted pair
+  - Returns: \<**V**\> The value from the deleted pair
 
 Delete the key-value record matching `key` from the dictionary `dict` 
 
@@ -174,11 +174,11 @@ Delete the key-value record matching `key` from the dictionary `dict`
 
 
 ### `update key value`
-  - `key` \<string\> An identifer (a.k.a variable name)
+  - `key` \<**string**\> An identifer (a.k.a variable name)
 
-  - `value` \<V\> The value to set the variable to
+  - `value` \<**V**\> The value to set the variable to
  
-  - Returns: \<V\> value
+  - Returns: \<**V**\> value
 
 Updates the variable 'key' to the value 'value' 
   >'update' updates the value for the variable `key` in the closest ancestor scope.
@@ -189,11 +189,11 @@ Updates the variable 'key' to the value 'value'
 
 
 ### `push value dest`
-  - `value` \<T\> The value to push
+  - `value` \<**T**\> The value to push
 
-  - `dest` \<arr<T>\> The array to push to
+  - `dest` \<**arr<T>**\> The array to push to
  
-  - Returns: \<number\> The number of elements in the array after pushing to it
+  - Returns: \<**number**\> The number of elements in the array after pushing to it
 
 Push an element to the back of an array 
 
@@ -201,9 +201,9 @@ Push an element to the back of an array
 
 
 ### `pop dest`
-  - `dest` \<arr<T>\> The array to remove an element from
+  - `dest` \<**arr<T>**\> The array to remove an element from
  
-  - Returns: \<T\> The value of the element removed
+  - Returns: \<**T**\> The value of the element removed
 
 Remove the element at the back of the array and return it 
 
@@ -211,11 +211,11 @@ Remove the element at the back of the array and return it
 
 
 ### `rule name body`
-  - `name` \<string\> An identifer to name the rule
+  - `name` \<**string**\> An identifer to name the rule
 
-  - `body` \<RuleSet\> The behavior that should be executed when rule is called with arguments
+  - `body` \<**RuleSet**\> The behavior that should be executed when rule is called with arguments
  
-  - Returns: \<Rule\> TODO: This value cannot be used by browse and is only understood by the runtime. Provide a better value
+  - Returns: \<**Rule**\> TODO: This value cannot be used by browse and is only understood by the runtime. Provide a better value
 
 Define a new rule 'name'. The 'body' has access to two additional rules, {@link bind} and {@link return} used to take arguments and return a value 
 
@@ -223,9 +223,9 @@ Define a new rule 'name'. The 'body' has access to two additional rules, {@link 
 
 
 ### `sleep ms`
-  - `ms` \<number\> The number of milliseconds to sleep for
+  - `ms` \<**number**\> The number of milliseconds to sleep for
  
-  - Returns: \<number\> ms
+  - Returns: \<**number**\> ms
 
 Sleep for 'ms' milliseconds 
   >This is a blocking rule 
@@ -234,7 +234,7 @@ Sleep for 'ms' milliseconds
 
 ### `print`
 
-  - Returns: \<any\> The value of the last argument passed to print
+  - Returns: \<**any**\> The value of the last argument passed to print
 
 Print values to stdout 
 
@@ -261,17 +261,17 @@ Print values to stdout
 
 
 ### `if condition then thenRuleSet else elseRuleSet`
-  - `condition` \<any\> The condition to test
+  - `condition` \<**any**\> The condition to test
 
-  - `then` \<"then"\> The string "then"
+  - `then` \<**"then"**\> The string "then"
 
-  - `thenRuleSet` \<RuleSet\> The ruleset that will be executed if condition evaluates to true
+  - `thenRuleSet` \<**RuleSet**\> The ruleset that will be executed if condition evaluates to true
 ?
-  - `else` \<"else"\> The string "else"
+  - `else` \<**"else"**\> The string "else"
 ?
-  - `elseRuleSet` \<RuleSet\> The ruleset that will be executed if condition evaluates to false
+  - `elseRuleSet` \<**RuleSet**\> The ruleset that will be executed if condition evaluates to false
  
-  - Returns: \<any\> The result of the RuleSet that was evaluated code. `nil` is no `else` claus is provided
+  - Returns: \<**any**\> The result of the RuleSet that was evaluated code. `nil` is no `else` claus is provided
 
 If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' rule set 
   >If `else` and `elseRuleSet` are not provided, then nothing is evaluated if the `condition`
@@ -281,11 +281,11 @@ If 'condition' is truthy, evaluate the 'then' RuleSet, else evaluate the 'else' 
 
 
 ### `for iterator body`
-  - `iterator` \<RuleSet\> The iteration criteria
+  - `iterator` \<**RuleSet**\> The iteration criteria
 
-  - `body` \<RuleSet\> The body of the loop
+  - `body` \<**RuleSet**\> The body of the loop
  
-  - Returns: \<nil\> nil (TODO: Should return the value of the last evaluated statement, or the number of iterations?)
+  - Returns: \<**nil**\> nil (TODO: Should return the value of the last evaluated statement, or the number of iterations?)
 
 Execute the `body` while the `test` expressions in the `interator` do not fail 
   >The contents of the iterator is split into multiple parts:
@@ -304,11 +304,11 @@ Execute the `body` while the `test` expressions in the `interator` do not fail
 
 
 ### `eval ruleset inject`
-  - `ruleset` \<RuleSet\> The RuleSet to evaluate
+  - `ruleset` \<**RuleSet**\> The RuleSet to evaluate
 ?
-  - `inject` \<RuleSet\> A RuleSet that is evaluated in the scope before the ruleset is evaluated
+  - `inject` \<**RuleSet**\> A RuleSet that is evaluated in the scope before the ruleset is evaluated
  
-  - Returns: \<any\> The result of evaluating the ruleset
+  - Returns: \<**any**\> The result of evaluating the ruleset
 
 Evaluate a RuleSet. Optionally, inject variables and additional rules into the evaluation context/scope 
   >inject is used to add additional variables and rules that can be used by the Ruleset
@@ -323,9 +323,9 @@ Evaluate a RuleSet. Optionally, inject variables and additional rules into the e
 
 
 ### `arr ruleset`
-  - `ruleset` \<RuleSet\> The RuleSet used to instantiate the array
+  - `ruleset` \<**RuleSet**\> The RuleSet used to instantiate the array
  
-  - Returns: \<arr<any>\> The array
+  - Returns: \<**arr<any>**\> The array
 
 Create an Array from a RuleSet 
   >`arr` creates a new array, and then evaluates the RuleSet
@@ -349,9 +349,9 @@ Create an Array from a RuleSet
 
 
 ### `dict ruleset`
-  - `ruleset` \<RuleSet\> The RuleSet used to instantiate the dictionary
+  - `ruleset` \<**RuleSet**\> The RuleSet used to instantiate the dictionary
  
-  - Returns: \<dict<K, V>\> The dictionary
+  - Returns: \<**dict<K, V>**\> The dictionary
 
 Create a Dictionary from a RuleSet 
   >`dict` creates a new dictionary, and then evaluates the RuleSet
@@ -384,7 +384,7 @@ Import a module. Read the [Browse Modules](#) guide for more info (TODO)
 
 
 ### `string value`
-  - `value` \<any\> Any value
+  - `value` \<**any**\> Any value
  
 
 
@@ -394,7 +394,7 @@ Serialize any value as a string
 
 
 ### `len value`
-  - `value` \<string | array<any>\> A string or array
+  - `value` \<**string | array<any>**\> A string or array
  
 
 
@@ -411,7 +411,7 @@ Get the length of the string or number of elements in an array
 ### Rules
 ### `bind `
 
-  - Returns: \<any\> nil
+  - Returns: \<**any**\> nil
 
 **Only used within a {@link rule} body**
 'bind' lets the rule accept arguments. Strings passed to bind are used to
