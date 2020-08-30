@@ -1,4 +1,4 @@
-browse is a language used to build expressive libraries. The main library and usecase for browse is `web` which is used for web scraping, automation and UI testing.
+browse is a language used to build expressive libraries. The main library and use-case for browse is `web` which is used for web scraping, automation and UI testing.
 
 browse is a unique but simple to learn language that resembles `bash`
 To get started:
