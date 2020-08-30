@@ -2,7 +2,7 @@
 
 # Table of Contents
 
-- [Scope: std](#std)
+- [Scope: std](#scope-std)
   - [`help`](#help)
   - [`scope`](#scope)
   - [`id value`](#id-value)
@@ -28,7 +28,7 @@
   - [`import`](#import)
   - [`string value`](#string-value)
   - [`len value`](#len-value)
-- [Scope: rule ](#rule )
+- [Scope: rule ](#scope-rule)
   - [`bind`](#bind)
   - [`return value`](#return-value)
 
