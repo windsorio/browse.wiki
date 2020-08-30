@@ -1,5 +1,3 @@
-Let's jump right into some examples, and then begin to dissect them. This roughly follows the "learnxinyminutes" style:
-
 > Note: Since github markdown doesn't have support for browse just yet, we're using the bash syntax highlighter below 
 > which works pretty well for the comments but does cause a bunch of other issues, so don't get confused by the coloring below
 
@@ -9,21 +7,10 @@ Let's jump right into some examples, and then begin to dissect them. This roughl
 # if you want
 # multiline comments
 
-# Browse doesn't have statements. Instead, it has what we call a "Rule". They work very
-# much like statements, except that
-#  1. There's only one type of rule, and it's very similar to a function call
-#  2. However, while a function call causes the program to pass control to the function body,
-#     in browse, the context in which the rule is evaluated actually controls what the rule does
-#     
-#     A simple way to think about this is, whenever a rule is evaluated, it sends an "intent" 
-#     consisting of the rule name and arguments to the "runtime" (i.e. the context in which the 
-#     function is evaluated which can then do whatever it likes with that information
-# We'll come back to this later, but for now, just think of them as function calls
-
+# A browse program consists of Rules (similar to a Statement in other languages)
 # Rules are separated by newlines (or ;)
 # To split a rule into multiple lines, you can end a line with \\
 # You'll see that used later in this document. For now:
-
 # A very simple built-in rule is called print, and it just prints its arguments to stdout
 
 print hello world  # prints "hello world" to the console
@@ -38,7 +25,7 @@ print hello world  # prints "hello world" to the console
 
 print "double quotes, " \\
       'single quotes, ' \\
-      `back ticks, (which are treated as css selectors for syntax highlighting) ,` \\
+      `back ticks, ` \\
        implicit strings and \\
        |
          multi 
@@ -83,83 +70,50 @@ print 2 == 1 # = false
 print 1 != 1 # = false
 print 2 != 1 # = true
 
-# More comparisons
+# Comparisons
 print 1 < 10 # = true
 print 1 > 10 # = false
 print 2 <= 2 # = true
 print 2 >= 2 # = true
 
+# Logical AND and OR
+print 1 < 10 && 11 < 10 # = false
+print 1 < 10 || 11 < 10 # = true
+print 0 && 1            # = 0
+print 0 || 1            # = 1
+print 1 || 2            # = 1
+
 # Strings are concatenated with +
 print "Hello " + "world!" # = "Hello world!"
 
-# That's all the language fundamentals, but there are a few more things to note before diving into Rules and RuleSets
-
-# While parentheses is used to control precedence in expressions,
-# It has a special meaning when the first value between the parentheses is a rule name.
-# In that case, it actually evaluates to the value of evaluating the rule.
-# i.e. every rule in browse is not just a statement, but also an expression that can evaluate
+# While parentheses is used to control precedence (as shown previously),
+# it has a special meaning when the first value between the parentheses is a rule name.
+# In that case, it actually evaluates the rule enclosed in parentheses.
+# i.e. every Rule in browse is not just a statement, but also an expression that can evaluate
 # to a value
 
-print (print 12) # will print "12" followed by "nil" (which is the return value of print)
+print (print 12) # will print "12" followed by "12" again (which is the return value of print)
 
 # To define variables in browse, simply use the "set" rule
 set x 12
 
-# And to get the value, use get
-get x # => 12
+# And to get the value of a variable, use prepend the variable name a '$'
+print $x # => 12
 
-# that sets the value of "x" to 12. `set` takes a string and a value as arguments, and creates the variable
-# 'x' in the previous example is just an implicit string. you can use any string as the variable name
-set "hello world" "foo"
+# browse has one more additional datatype called a RuleSet. We'll cover this in detail in the advanced guide
+# but for now, just know that a RuleSet is a list of Rules seperated by ';' or a newline and
+# is enclosed in braces ({ ... }) 
+print { print I am in a RuleSet }
 
-# and can even use expressions that evaluate to a string
-set (get "hello world") "bar" # sets the variable "foo" to equal "bar"
-print (get foo) # prints "bar" to the console
-
-# There's also a shorter syntax to reference variables 
-print $foo # = "bar"
-
-# Finally, let's talk more about Rules and RuleSets
-
-# A RuleSet is just a list of rules separated by semicolons and enclosed in braces
-
-print { set x hi ; print $x }
-# This simply prints the RuleSet "object" to the console. None of the nested rules are actually going to be evaluated
-
-# Rules can also be separated by newlines instead of ';'
-
-print { 
-  set x hi
-  print $x
-} 
-
-# Fun fact: this entire file is a valid RuleSet if you just surrounded it with braces
-
-# Since a RuleSet can be passed around as a value,
-# unless something explicitly **evaluates** the RuleSet,
-# The rules inside never get executed
-# That's why, this code would not throw an error, since the RuleSet is just logged to the terminal
-# and is never executed
-print {
-  non_existent_function "some text" "and even another nested ruleset ->" {
-    hello world
-  }
-}
-
-# This is not a very useful RuleSet. Let's talk about some useful ones -
-
-# In browse, there is no special syntax to define a function. Instead, there's a built in Rule
-# called `fun`. The arguments to `fun` consists of a string (name) and a RuleSet (body)
+# To define a custom rule, we use a rule aptly named `rule`
+# The arguments to `rule` are a string (the rule's name) and a RuleSet (body)
 # `fun` creates a new rule using the name you passed in
-fun sayHello {
+rule sayHello {
   print hello world
 }
 
-# When the rule is triggered, the RuleSet passed to `fun` is executed
+# When the rule is triggered, the `body` RuleSet is evaluated
 sayHello # prints hello world to the terminal
-
-# Internally, `fun` is a rule that just stores a mapping of the name "sayHello" to the provided RuleSet
-# When `sayHello` is evaluated, the runtime finds that mapping, and evaluates the RuleSet
 
 # There are two special rules that are available within a the body of a function - `bind` and `return`:
 #   bind takes a list of strings as arguments, and for each string, it will create a variable
@@ -167,16 +121,23 @@ sayHello # prints hello world to the terminal
 #        when called. In other words, this is how your function receives parameters.
 #   return just takes one argument and sets the return value of the Rule to that value
 
-fun double { bind x ; return $x + $x }
+rule double { bind x ; return $x + $x }
 print (double 1) # => 2
+
+# A quick note on `return`. It doesn't work exactly like in other languages - i.e. calling return early
+# won't cause the RuleSet to stop execution early, so the rest of the rule will still be evaluated.
+# In reality, the last Rule in the `body` is what the entire rule evaluates to, and `return` is
+# just an alias for `id`, the identity rule. Read the API Reference for more details
 
 # If you're wondering why everything seems a lot more complicated than a language that has a native
 # function definition syntax, browse chose this because it lets library authors design very
 # expressive rules that "feel" like they're a part of the language. The RuleSet pattern is
-# really powerful. Let's continue to explore more built in rules
+# really powerful. For example, `if` and `for` are implemented as Rules in browse and they feel
+# like they belong in the language. In the examples folder on the windsorio/browse repo, you'll see
+# an example of a `while` rule that adds a syntax for a `while` loop that's implemented in just
+# 6 lines of browse!!
 
-
-# "if" is another built in rule that takes 3 or 5 arguments.
+# "if" is a built in rule that takes 3 or 5 arguments.
 #    note: the "then" and "else" here are not special keywords in browse, these are just strings.
 #          This improves code readability and they serve no other purpose
 #    3 args : if (...) then { ... }
@@ -203,11 +164,14 @@ if 2 == 2 then { print browse is awesome } else { print browse sucks }
 print (if true then { double 1 } else { double 2 }) # => prints 2 to the console
 
 # the "for" loop in browse is also implemented as a rule. This is one of those times where we harness
-# the special powers of a RuleSet. let's start with an example
+# the special powers of a RuleSet. Here is a simple example
 
 for { set i 2 ; test $i < 5 ; set i $i+1 } {
   print loop $i
 }
+
+# You should know enough about browse now, but if you'd like to learn how `for` takes advantage of
+# RuleSets being a data structure in browse, read on.
 
 # for takes 2 arguments, the iterator RuleSet, and the loop body RuleSet
 # While the loop body RuleSet works just like the previous RuleSets we've seen
@@ -222,28 +186,7 @@ for { set i 2 ; test $i < 5 ; set i $i+1 } {
 #   3. The body of the for loop is evaluated (i.e. the second argument)
 #   4. Finally, the iterator rule (i.e. the last Rule in the iterator RuleSet) is evaluated
 #   5. Repeat from step 2 
-
-# Since the `for` loop is just an other rule, we can do some neat stuff with it
-# Try to understand what the code below does. It's not very good or clean code, but just shows you
-# some of the interesting things the RuleSet pattern enables
-
-fun debug {
-  if $i == 4 then {
-    print temporarily debugging the fourth iteration
-    test false
-  }
-}
-set firstTenGenerator { set i 1 ; test $i < 10 ; debug ; set i $i+1 }
-
-for firstTenGenerator {
-  print $i 
-  if $i > 4 then {
-    print I done goofed
-  }
-}
 ```
-
-This guide just covers the basic language fundamentals some standard rules to help you get started
 
 Check out the other pages of this wiki to learn the more advanced rules, how to write your own custom
 rules, and more.
