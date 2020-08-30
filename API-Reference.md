@@ -29,8 +29,8 @@
   - [`string value`](#string-value)
   - [`len value`](#len-value)
 - [Scope: rule ](#rule )
-  - [`bind `](#bind )
-  - [`return  value`](#return -value)
+  - [`bind`](#bind)
+  - [`return value`](#return-value)
 
 ## Scope `std`
 
@@ -406,7 +406,7 @@ Get the length of the string or number of elements in an array
 
 
 ### Rules
-### `bind `
+### `bind`
 
   - Returns: \<**any**\> nil
 
@@ -429,8 +429,8 @@ assign variables that track the incoming values
   ```
 
 
-### `return  value`
-  - `value` \<**T**\> variables to assign for each incoming positional argument
+### `return value`
+  - `value` \<**T**\> The value to return
  
   - Returns: \<**T**\> The value passed in, unchanged
 
