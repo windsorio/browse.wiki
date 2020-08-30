@@ -171,7 +171,7 @@ Get the values, using the selected extractor, for every element that matches the
 
 Set the output of the page call to a JSON object that includes key-value pairs using the variable names provided. This is primary rule used for web scraping
 
-### [Example 1](https://github.com/windsorio/browse/blob/11dd611f1b8e5b8e879205889449756149341ac6/examples/web/thegazette.browse#L20-L24)
+### [Example](https://github.com/windsorio/browse/blob/11dd611f1b8e5b8e879205889449756149341ac6/examples/web/thegazette.browse#L20-L24)
 
 ## `click <string: selector>`
 
