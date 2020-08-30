@@ -30,12 +30,7 @@
   - [`len value`](#len-value)
 - [Scope: rule ](#rule )
   - [`bind `](#bind )
-- [Scope: Browser ](#Browser )
-  - [`Page `](#Page )
-  - [`Visit `](#Visit )
-- [Scope: page](#page)
-  - [Config: output](#output)
-  - [Config: writeStream](#writeStream)
+  - [`return  value`](#return -value)
 
 ## Scope `std`
 
@@ -419,21 +414,7 @@ Get the length of the string or number of elements in an array
 'bind' lets the rule accept arguments. Strings passed to bind are used to
 assign variables that track the incoming values
  
-  >The {@link return} rule doesn't work like `return` in other languages. `return` is just an
-  >alias for {@link id} since the last value in a RuleSet is the implicit return value of the
-  >RuleSet. For example
-  >
-  >```
-  >rule f {
-  >  return foo
-  >  return bar
-  >}
-  >```
-  >
-  >In browse, this is valid and the return value is "bar". `return foo` is the same as `id foo`
-  >Which basically does nothing (a.k.a it's a no-op). and the last rule in the body evaluates to
-  >"bar"
-  > 
+
   ```
   # take 2 arguments and return the sum
   rule add { bind x y; return $x + $y }
@@ -448,37 +429,31 @@ assign variables that track the incoming values
   ```
 
 
+### `return  value`
+  - `value` \<**T**\> variables to assign for each incoming positional argument
+ 
+  - Returns: \<**T**\> The value passed in, unchanged
 
-## Scope `Browser `
-
-A scope containing all the web-scraping rules and variables 
-
-### Rules
-### `Page `
-
-
-
-Instantiates a page definition which matches on the url-pattern passed in as the first argument, and which executes the rule set passed in as the second argument on every matching page 
-
-
-
-
-### `Visit `
-
-
-
-Open a new tab/page with the given url and checks for matches on that URL. If there are matches the corresponding ruleSets will be run. If there is no match The new tab/page is opened in the browser scope and no actions will be taken 
-
-
-
+**Only used within a {@link rule} body**
+'return' is often used to make the return value for a rule explicit. It's often
+unnecessary however since every rule uses the last evaluated value in its body
+as the return value anyway.
+ 
+  >The return rule doesn't work like `return` in other languages. `return` is just an
+  >alias for {@link id} since the last value in a RuleSet is the implicit return value of the
+  >RuleSet. For example
+  >
+  >```
+  >rule f {
+  >  return foo
+  >  return bar
+  >}
+  >```
+  >
+  >In browse, this is valid and the return value is "bar". `return foo` is the same as `id foo`
+  >Which basically does nothing (a.k.a it's a no-op). and the last rule in the body evaluates to
+  >"bar"
+  > 
 
 
-## Scope `page`
 
-A scope accessible within a `page` RuleSet 
-
-### Config
-- #### output
-( *string* ) The file to output to
-- #### writeStream
-( *WriteStream* ) A stream whose output is the file named by output
