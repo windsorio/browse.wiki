@@ -137,7 +137,7 @@ print (double 1) # => 2
 # by using `(...)` immediately after the rule name (without a space).
 # The syntax is `option=value`, and simply saying `option` is the same as `option=true`
 # futher `!option` means `option=false`
-my_rule(double !yell prefix="Ans: ") 2 # This sets `triple` to true, `yell` to false, and `prefix` to "Ans: "
+my_rule(double !yell prefix="Ans: ") 2 # This sets `double` to true, `yell` to false, and `prefix` to "Ans: "
 
 # Let's now define that rule `my_rule` for completeness
 rule my_rule {
