@@ -131,6 +131,27 @@ print (double 1) # => 2
 # In reality, the last Rule in the `body` is what the entire rule evaluates to, and `return` is
 # just an alias for `id`, the identity rule. Read the API Reference for more details
 
+# Rules can also take named arguments, called options, which is heavily inspired by bash programs
+# that take options via flags (-f or --help). Options should only be used for optional
+# arguments (required ones are povided as positionals) and a rule can be called with options 
+# by using `(...)` immediately after the rule name (without a space).
+# The syntax is `option=value`, and simply saying `option` is the same as `option=true`
+# futher `!option` means `option=false`
+my_rule(double !yell prefix="Ans: ") 2 # This sets `triple` to true, `yell` to false, and `prefix` to "Ans: "
+
+# Let's now define that rule `my_rule` for completeness
+rule my_rule {
+  bind(double triple yell prefix) num # unbound options are set to `nil`
+  set out ""
+  if $prefix then { set out $prefix }
+  if $double then { set out $out + num * 2 } else {
+    if $triple then { set out $out + num * 3 } else { set out $out + num }
+  }
+  # if yell is not explicitly set to false, we always yell!
+  if $yell != false then { set out $out + "!!!" }
+  print $out
+}
+
 # If you're wondering why everything seems a lot more complicated than a language that has a native
 # function definition syntax, browse chose this because it lets library authors design very
 # expressive rules that "feel" like they're a part of the language. The RuleSet pattern is
